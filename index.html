@@ -15,7 +15,6 @@
   <body>
     <canvas id="snowCanvas"></canvas>
 
-    <!-- PANTALLA 1: EL SOBRE -->
     <section id="introScreen" class="intro-screen">
       <div class="intro-kicker">TE HA LLEGADO CORREO</div>
       <h1 class="intro-recipient" id="introTo">Para Alexandra</h1>
@@ -38,7 +37,6 @@
       <p class="tap-hint">Toca el sello para abrirlo 👆</p>
     </section>
 
-    <!-- PANTALLA 2: ¡SORPRESA! -->
     <section id="surpriseOverlay" class="surprise-overlay">
       <h2 class="surprise-title">¡Sorpresa!</h2>
       <p class="surprise-text" id="surpriseText">
@@ -47,7 +45,6 @@
       </p>
     </section>
 
-    <!-- PANTALLA 3: TABLERO DE ADVIENTO -->
     <main id="calendarPage" class="calendar-page">
       <header class="cal-header">
         <div class="cal-kicker">CALENDARIO DE ADVIENTO PARA</div>
@@ -75,7 +72,6 @@
       </div>
     </main>
 
-    <!-- MODAL DE LECTURA DE CARTA -->
     <div
       id="letterBackdrop"
       class="letter-backdrop"
@@ -84,6 +80,9 @@
     >
       <div class="letter-card">
         <span id="letterBadge" class="letter-badge">1 de Diciembre</span>
+        <div id="ticketHeader" class="ticket-header" style="display: none">
+          VALE ESPECIAL DE INVITACIÓN
+        </div>
         <h3 id="letterTitle" class="letter-title"></h3>
         <img
           id="letterPhoto"
@@ -106,6 +105,25 @@
           style="display: none"
         ></audio>
         <p id="letterPoem" class="letter-poem"></p>
+        <div id="ticketMeta" class="ticket-meta" style="display: none">
+          <div class="ticket-row">
+            <span>Invitada:</span>
+            <strong id="ticketTo">Alexandra</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Anfitrión:</span>
+            <strong id="ticketFrom">Emanuel</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Plan:</span>
+            <strong id="ticketPlan">Paseo + Comer algo rico</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Vigencia:</span>
+            <strong id="ticketValid">Todo diciembre</strong>
+          </div>
+        </div>
+        <hr id="ticketDivider" class="ticket-divider" style="display: none" />
         <p id="letterBody" class="letter-body"></p>
         <button id="closeLetterBtn" class="letter-close">
           Guardar recuerdo
@@ -211,29 +229,32 @@
           poem: "Hay canciones que suenan distinto cuando pienso en ti y en lo bonito que es tenerte cerca 🎶",
         },
         4: {
-          title: "Caminar a tu lado",
-          photo: "images/caminata-juntos.jpg",
+          title: "Donde comenzó todo",
+          photo: "images/salida1.jpg",
           theme: "theme-polaroid",
-          poem: "A veces no importa el destino, sino el paso tranquilo contigo.",
-          text: "Cualquier calle o plan simple se vuelve distinto cuando voy a tu lado. Me encanta compartir tiempo contigo sin prisas.",
+          poem: "Quién diría aquel día, entre risas y charla sincera, que esa salida de amigos sería el inicio de mi historia favorita.",
+          text: "Esta foto guarda el comienzo de todo. En ese momento éramos solo amigos pasando un buen rato, sin imaginar todavía lo mucho que ibas a significar para mí. Hoy miro atrás y agradezco cada conversación, cada risa y cada paso que nos trajo hasta aquí.",
         },
         5: {
-          title: "Jo jo jo — Tu alegría",
-          theme: "theme-gold",
-          poem: "Contigo hasta lo cotidiano tiene un brillo especial.",
-          text: "Admiro tu forma de ser, tu espontaneidad y cómo haces que estar cerca de ti siempre se sienta tan natural.",
+          title: "Paseo juntos + Comer algo rico",
+          theme: "theme-ticket",
+          plan: "Salir a pasear y comer algo que nos guste",
+          vigencia: "Diciembre (cuando tú digas)",
+          poem: "Canjeable por una caminata a tu lado y un antojo bien rico sin prisas.",
+          text: "Este ticket es tu invitación oficial para salir a pasear conmigo y disfrutar de algo rico. Tú escoges el antojo o la parada y yo pongo las ganas de verte sonreír.",
         },
         6: {
           title: "La magia de tu mirada",
+          photo: "images/mirada2.jpg",
           theme: "theme-forest",
           poem: "En tus ojos encuentro calma, ternura y esa chispa que me encanta.",
-          text: "Hay miradas que dicen más que mil palabras, y las tuyas siempre logran tranquilizarme y enamorarme un poquito más.",
+          text: "Hay miradas que dicen más que mil palabras, y las tuyas siempre logran tranquilizarme y enamorarme un poquito más. Cuando te veo, se me olvida el apuro del día y me doy cuenta de lo afortunado que soy de tenerte.",
         },
         7: {
-          title: "Lo que más quiero de ti",
+          title: "Mi voz para ti",
+          audio: "audio/mensaje-dia-7.mp3",
           theme: "theme-crimson",
-          poem: "Me enamora tu corazón noble y la forma auténtica en que eres.",
-          text: "No es solo lo que hacemos, es quién eres. Gracias por ser tan tú, por tu cariño y por hacerme sentir tan bien.",
+          poem: "Si hoy no estoy a tu lado, escucha mi voz y recuerda cuánto te amo. Quería dejarte este audio para que escuches de mi propia boca lo mucho que te amo y lo importante que eres para mí. No importa qué pase ni qué día sea: siempre voy a estar contigo.",
         },
         8: {
           title: "Nuestros antojos compartidos",
@@ -351,6 +372,7 @@
         "theme-crimson",
         "theme-gold",
         "theme-midnight",
+        "theme-ticket",
       ];
 
       document.getElementById("introTo").textContent = `Para ${CONFIG.para}`;
@@ -367,7 +389,6 @@
 
       const STORAGE_KEY = "adviento_mosaico_abiertos_v1";
       let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      // Por defecto bloqueado por fecha real de diciembre (1 al 24)
       let unlockAllMode = false;
 
       const introScreen = document.getElementById("introScreen");
@@ -407,7 +428,6 @@
       function isUnlocked(day) {
         if (unlockAllMode) return true;
         const now = new Date();
-        // Mes 11 = Diciembre en JavaScript
         return now.getMonth() === 11 && now.getDate() >= day;
       }
 
@@ -491,11 +511,18 @@
       const letterBackdrop = document.getElementById("letterBackdrop");
       const letterCard = document.querySelector(".letter-card");
       const letterBadge = document.getElementById("letterBadge");
+      const ticketHeader = document.getElementById("ticketHeader");
       const letterTitle = document.getElementById("letterTitle");
       const letterPhoto = document.getElementById("letterPhoto");
       const letterVideo = document.getElementById("letterVideo");
       const letterAudio = document.getElementById("letterAudio");
       const letterPoem = document.getElementById("letterPoem");
+      const ticketMeta = document.getElementById("ticketMeta");
+      const ticketTo = document.getElementById("ticketTo");
+      const ticketFrom = document.getElementById("ticketFrom");
+      const ticketPlan = document.getElementById("ticketPlan");
+      const ticketValid = document.getElementById("ticketValid");
+      const ticketDivider = document.getElementById("ticketDivider");
       const letterBody = document.getElementById("letterBody");
 
       function closeLetterModal() {
@@ -523,7 +550,21 @@
           data.theme || CARD_THEMES[(day - 1) % CARD_THEMES.length];
         letterCard.classList.add(chosenTheme);
 
-        letterBadge.textContent = `${day} de Diciembre`;
+        const isTicket = chosenTheme === "theme-ticket";
+        ticketHeader.style.display = isTicket ? "block" : "none";
+        ticketMeta.style.display = isTicket ? "grid" : "none";
+        ticketDivider.style.display = isTicket ? "block" : "none";
+
+        if (isTicket) {
+          ticketTo.textContent = data.para || CONFIG.para;
+          ticketFrom.textContent = data.de || CONFIG.de;
+          ticketPlan.textContent = data.plan || data.title;
+          ticketValid.textContent = data.vigencia || "Todo diciembre";
+        }
+
+        letterBadge.textContent = isTicket
+          ? `🎟️ ${day} de Diciembre`
+          : `${day} de Diciembre`;
         letterTitle.textContent = data.title;
         letterPoem.textContent = `"${data.poem}"`;
         letterBody.textContent = data.text || "";

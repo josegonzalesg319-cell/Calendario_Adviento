@@ -787,6 +787,98 @@ body {
   color: #ffffff;
 }
 
+.letter-card.theme-ticket {
+  background: #fffaf0;
+  border: 2px dashed #c8943a;
+  border-radius: 18px;
+  padding: 1.7rem 1.45rem;
+  box-shadow: 0 24px 52px rgba(24, 38, 22, 0.42);
+  background-image:
+    radial-gradient(
+      circle at 0 118px,
+      rgba(20, 35, 21, 0.72) 12px,
+      transparent 13px
+    ),
+    radial-gradient(
+      circle at 100% 118px,
+      rgba(20, 35, 21, 0.72) 12px,
+      transparent 13px
+    );
+}
+
+.letter-card.theme-ticket .letter-badge {
+  background: #1d361f;
+  color: #f7d388;
+  border: 1px solid #d9a752;
+}
+
+.ticket-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9e2720;
+  margin-bottom: 0.35rem;
+}
+
+.letter-card.theme-ticket .letter-title {
+  font-size: 1.38rem;
+  color: #1d361f;
+  margin-bottom: 0.65rem;
+}
+
+.letter-card.theme-ticket .letter-poem {
+  font-size: 1.42rem;
+  color: #8f241d;
+  margin-bottom: 0.9rem;
+}
+
+.ticket-meta {
+  display: grid;
+  gap: 0.42rem;
+  background: #f6eedc;
+  border: 1px solid #e4cfa4;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #564936;
+}
+
+.ticket-row strong {
+  color: #1d361f;
+  text-align: right;
+}
+
+.ticket-divider {
+  border: none;
+  border-top: 2px dashed #d6b677;
+  margin: 1rem 0;
+}
+
+.letter-card.theme-ticket .letter-body {
+  font-size: 0.93rem;
+  color: #2f4030;
+  margin-bottom: 1.25rem;
+}
+
+.letter-card.theme-ticket .letter-close {
+  background: #c8332b;
+  color: #fffdf8;
+  width: 100%;
+  border-radius: 12px;
+  padding: 0.75rem 1.4rem;
+}
+
+.letter-card.theme-ticket .letter-close:hover {
+  background: #a8241d;
+}
+
 @media (max-width: 480px) {
   .calendar-page {
     padding: 1.6rem 0.75rem 3rem;
