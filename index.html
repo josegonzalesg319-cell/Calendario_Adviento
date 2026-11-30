@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendario de Adviento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- PANTALLA 1: EL SOBRE -->
+    <section id="introScreen" class="intro-screen">
+      <div class="intro-kicker">TE HA LLEGADO CORREO</div>
+      <h1 class="intro-recipient" id="introTo">Para Alexandra</h1>
+      <p class="intro-sender" id="introFrom">De parte de Emanuel</p>
+
+      <div class="envelope-wrapper">
+        <div id="envelope" class="envelope">
+          <div class="envelope-letter"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-handwriting" id="envelopeHandwriting">
+            Para Alexandra
+          </div>
+          <button id="waxSeal" class="wax-seal" aria-label="Abrir sobre">
+            24
+          </button>
+        </div>
+      </div>
+
+      <p class="tap-hint">Toca el sello para abrirlo 👆</p>
+    </section>
+
+    <!-- PANTALLA 2: ¡SORPRESA! -->
+    <section id="surpriseOverlay" class="surprise-overlay">
+      <h2 class="surprise-title">¡Sorpresa!</h2>
+      <p class="surprise-text" id="surpriseText">
+        Emanuel te ha preparado <strong>24 cartas</strong>, una para cada día de
+        diciembre
+      </p>
+    </section>
+
+    <!-- PANTALLA 3: TABLERO DE ADVIENTO -->
+    <main id="calendarPage" class="calendar-page">
+      <header class="cal-header">
+        <div class="cal-kicker">CALENDARIO DE ADVIENTO PARA</div>
+        <h1 class="cal-name" id="calTo">Alexandra</h1>
+        <p class="cal-subtitle" id="calSubtitle">
+          Para la mejor novia del mundo 🌍💕
+        </p>
+        <p class="cal-author" id="calFrom">Lo ha preparado Emanuel</p>
+      </header>
+
+      <section
+        id="adventBoard"
+        class="advent-board"
+        aria-label="Calendario de Adviento"
+      ></section>
+
+      <div id="dotsBar" class="dots-bar"></div>
+
+      <div class="controls-bar">
+        <button id="toggleLockModeBtn" class="ctrl-btn">
+          Modo prueba: Todo abierto
+        </button>
+        <button id="replayIntroBtn" class="ctrl-btn">Ver sobre de nuevo</button>
+        <button id="resetProgressBtn" class="ctrl-btn">Reiniciar marcas</button>
+      </div>
+    </main>
+
+    <!-- MODAL DE LECTURA DE CARTA -->
+    <div
+      id="letterBackdrop"
+      class="letter-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="letter-card">
+        <span id="letterBadge" class="letter-badge">1 de Diciembre</span>
+        <h3 id="letterTitle" class="letter-title"></h3>
+        <img
+          id="letterPhoto"
+          class="letter-photo"
+          alt=""
+          style="display: none"
+        />
+        <video
+          id="letterVideo"
+          class="letter-video"
+          controls
+          playsinline
+          style="display: none"
+        ></video>
+        <audio
+          id="letterAudio"
+          class="letter-audio"
+          controls
+          preload="metadata"
+          style="display: none"
+        ></audio>
+        <p id="letterPoem" class="letter-poem"></p>
+        <p id="letterBody" class="letter-body"></p>
+        <button id="closeLetterBtn" class="letter-close">
+          Guardar recuerdo
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const CONFIG = {
+        para: "Alexandra",
+        de: "Emanuel",
+        subtitulo: "Para la mejor novia del mundo 🌍💕",
+      };
+
+      const BOARD_LAYOUT = [
+        {
+          day: 5,
+          col: "1 / 4",
+          row: "1 / 2",
+          style: "tile-green",
+          phrase: "jo jo jo",
+        },
+        {
+          day: 1,
+          col: "4 / 7",
+          row: "1 / 2",
+          style: "tile-cream",
+          phrase: "empieza la cuenta",
+        },
+        { day: 19, col: "1 / 3", row: "2 / 3", style: "tile-green" },
+        {
+          day: 24,
+          col: "3 / 4",
+          row: "2 / 7",
+          style: "tile-tree",
+          isTree: true,
+        },
+        { day: 17, col: "4 / 5", row: "2 / 3", style: "tile-red" },
+        {
+          day: 18,
+          col: "5 / 7",
+          row: "2 / 5",
+          style: "tile-red tile-lg",
+          phrase: "ilusión",
+        },
+        { day: 13, col: "1 / 3", row: "3 / 4", style: "tile-gold" },
+        { day: 6, col: "4 / 5", row: "3 / 4", style: "tile-gold" },
+        { day: 10, col: "1 / 3", row: "4 / 5", style: "tile-green" },
+        { day: 12, col: "4 / 5", row: "4 / 5", style: "tile-green" },
+        { day: 11, col: "1 / 2", row: "5 / 6", style: "tile-red" },
+        { day: 16, col: "2 / 3", row: "5 / 6", style: "tile-cream" },
+        {
+          day: 4,
+          col: "4 / 6",
+          row: "5 / 6",
+          style: "tile-gold",
+          phrase: "felices fiestas",
+        },
+        { day: 15, col: "6 / 7", row: "5 / 6", style: "tile-cream" },
+        { day: 9, col: "1 / 2", row: "6 / 7", style: "tile-green" },
+        { day: 7, col: "2 / 3", row: "6 / 7", style: "tile-green" },
+        { day: 2, col: "4 / 5", row: "6 / 8", style: "tile-green" },
+        { day: 8, col: "5 / 6", row: "6 / 8", style: "tile-red" },
+        {
+          day: 21,
+          col: "6 / 7",
+          row: "6 / 9",
+          style: "tile-green tile-md",
+          phrase: "feliz navidad",
+        },
+        { day: 20, col: "1 / 2", row: "7 / 8", style: "tile-cream" },
+        { day: 22, col: "3 / 4", row: "7 / 9", style: "tile-cream tile-md" },
+        { day: 14, col: "1 / 2", row: "8 / 9", style: "tile-gold" },
+        { day: 3, col: "2 / 3", row: "8 / 9", style: "tile-red" },
+        {
+          day: 23,
+          col: "4 / 6",
+          row: "8 / 9",
+          style: "tile-red tile-md",
+          phrase: "noche de paz",
+        },
+      ];
+
+      const CARTAS = {
+        1: {
+          title: "Nuestra primera foto y Nuestro primer mes juntos",
+          photo: "images/foto1.jpg",
+          theme: "theme-polaroid",
+          poem: "Aun recuerdo este dia con mucha alegria, fue el dia en que con todo mi amor del mundo me entregue a ti 💕. Siempre has sido la luz de mi camino y por eso quiero tenerte siempre a mi lado, Te amo y te amare siempre por el resto de mis dias 💖",
+          text: "",
+        },
+        2: {
+          title: "Un instante en movimiento",
+          video: "videos/2026-11-17-204628846_1.mp4",
+          theme: "theme-forest",
+          poem: "Cada segundo a tu lado se vuelve un recuerdo que quiero repetir una y otra vez ✨",
+          text: "Ver este video me saca una sonrisa al instante; gracias por hacer que cada momento contigo sea tan especial.",
+        },
+        3: {
+          title: "M.A.I — Milo J",
+          audio: "audio/Milo j - M.A.I (Letra)(mp3j.cc).mp3",
+          theme: "theme-crimson",
+          poem: "Hay canciones que suenan distinto cuando pienso en ti y en lo bonito que es tenerte cerca 🎶",
+        },
+        4: {
+          title: "Caminar a tu lado",
+          photo: "images/caminata-juntos.jpg",
+          theme: "theme-polaroid",
+          poem: "A veces no importa el destino, sino el paso tranquilo contigo.",
+          text: "Cualquier calle o plan simple se vuelve distinto cuando voy a tu lado. Me encanta compartir tiempo contigo sin prisas.",
+        },
+        5: {
+          title: "Jo jo jo — Tu alegría",
+          theme: "theme-gold",
+          poem: "Contigo hasta lo cotidiano tiene un brillo especial.",
+          text: "Admiro tu forma de ser, tu espontaneidad y cómo haces que estar cerca de ti siempre se sienta tan natural.",
+        },
+        6: {
+          title: "La magia de tu mirada",
+          theme: "theme-forest",
+          poem: "En tus ojos encuentro calma, ternura y esa chispa que me encanta.",
+          text: "Hay miradas que dicen más que mil palabras, y las tuyas siempre logran tranquilizarme y enamorarme un poquito más.",
+        },
+        7: {
+          title: "Lo que más quiero de ti",
+          theme: "theme-crimson",
+          poem: "Me enamora tu corazón noble y la forma auténtica en que eres.",
+          text: "No es solo lo que hacemos, es quién eres. Gracias por ser tan tú, por tu cariño y por hacerme sentir tan bien.",
+        },
+        8: {
+          title: "Nuestros antojos compartidos",
+          photo: "images/antojo-compartido.jpg",
+          theme: "theme-polaroid",
+          poem: "Compartir algo rico contigo siempre sabe mejor.",
+          text: "Entre antojos, charlas y momentos simples, guardo cada instante en el que nos sentamos a disfrutar juntos.",
+        },
+        9: {
+          title: "Siempre en mi mente",
+          theme: "theme-gold",
+          poem: "Eres un pensamiento bonito que me acompaña a todas partes.",
+          text: "A veces estoy en medio de cualquier cosa, me acuerdo de ti y sin darme cuenta me sale una sonrisa.",
+        },
+        10: {
+          title: "Nuestra complicidad",
+          photo: "images/risas-juntos.jpg",
+          theme: "theme-polaroid",
+          poem: "Tenemos ese lenguaje propio de miradas, bromas y confianza.",
+          text: "Qué bonito es poder reírnos de tonterías, entendernos rápido y sentir esa confianza que no se fuerza.",
+        },
+        11: {
+          title: "Tu voz y tus palabras",
+          theme: "theme-forest",
+          poem: "Escucharte siempre pone todo en su lugar.",
+          text: "Me gusta oírte contar tus cosas, tus ideas o incluso tus quejas del día; me encanta ser tu espacio seguro.",
+        },
+        12: {
+          title: "Recuerdos que se quedan",
+          theme: "theme-crimson",
+          poem: "Hay momentos que no se planean y se quedan tatuados en la memoria.",
+          text: "Cada recuerdo contigo es como una pequeña luz que guardo para los días en que más te extraño.",
+        },
+        13: {
+          title: "Mi lugar favorito",
+          theme: "theme-gold",
+          poem: "Estar contigo se siente como llegar a casa.",
+          text: "No importa cómo esté el mundo afuera: cuando estoy contigo encuentro paz, abrigo y ganas de quedarme un rato más.",
+        },
+        14: {
+          title: "Los pequeños detalles",
+          theme: "theme-forest",
+          poem: "En los detalles pequeños vive el cariño más sincero.",
+          text: "Valoro cada gesto tuyo, cada detalle y cada forma silenciosa en la que demuestras que te importo.",
+        },
+        15: {
+          title: "Nuestra banda sonora",
+          theme: "theme-crimson",
+          poem: "Basta un acorde o una frase para que piense en ti.",
+          text: "Ya tienes recuerdos, canciones y momentos que son solo nuestros y que nadie más puede repetir.",
+        },
+        16: {
+          title: "Refugio en tus brazos",
+          photo: "images/abrazo.jpg",
+          theme: "theme-polaroid",
+          poem: "Un abrazo tuyo acomoda lo que estaba desordenado.",
+          text: "Ahí cabe todo: el cariño, la calma y esa certeza de que estamos juntos en esto.",
+        },
+        17: {
+          title: "Lo que crezco contigo",
+          theme: "theme-gold",
+          poem: "A tu lado aprendo a cuidar mejor y a valorar lo real.",
+          text: "Gracias por inspirarme, por tu paciencia y por ayudarme a ser mejor persona sin necesidad de exigirlo.",
+        },
+        18: {
+          title: "Ilusión por lo que viene",
+          photo: "images/planes-pendientes.jpg",
+          theme: "theme-midnight",
+          poem: "Mirar el futuro sabiendo que vas conmigo hace que todo ilusione más.",
+          text: "Todavía nos faltan muchos paseos, risas, fotos y sueños por cumplir. Qué emoción saber que tenemos tanto por vivir.",
+        },
+        19: {
+          title: "Tu cariño de cada día",
+          theme: "theme-forest",
+          poem: "Tu amor se nota en cómo cuidas, acompañas y estás.",
+          text: "Gracias por cada muestra de cariño, por tu tiempo y por hacerme sentir tan querido.",
+        },
+        20: {
+          title: "Tu compañía lo cambia todo",
+          theme: "theme-crimson",
+          poem: "Contigo, hasta lo más simple cobra sentido.",
+          text: "A veces no hace falta hacer un gran plan; basta con estar juntos para que el momento ya valga la pena.",
+        },
+        21: {
+          title: "Gracias por existir",
+          theme: "theme-gold",
+          poem: "No doy por sentado ni un solo día compartido contigo.",
+          text: "Gracias por llegar a mi vida, por quedarte y por hacer que este diciembre se sienta tan especial.",
+        },
+        22: {
+          title: "Luces de diciembre",
+          photo: "images/diciembre-luces.jpg",
+          theme: "theme-midnight",
+          poem: "Diciembre tiene luces bonitas, pero tú iluminas distinto.",
+          text: "Cerrar este año sintiendo tanto cariño por ti es uno de los regalos más lindos que me ha dado la vida.",
+        },
+        23: {
+          title: "Noche de paz y promesa",
+          theme: "theme-forest",
+          poem: "Hoy te regalo mi cariño sincero, mi respeto y mi presencia.",
+          text: "Aquí sigo, eligiendo caminar a tu lado con calma, verdad y ganas de seguir construyendo algo bonito.",
+        },
+        24: {
+          title: "24 de Diciembre — Nochebuena",
+          photo: "images/nochebuena.jpg",
+          theme: "theme-midnight",
+          poem: "De aquella primera foto hasta hoy, cada día sumó un pedazo de nuestra historia.",
+          text: "Que esta Nochebuena te llene de paz, abrazos y alegría. Gracias por estos 24 días y por todo lo que viene. ¡Feliz Navidad, mi amor!",
+        },
+      };
+
+      const CARD_THEMES = [
+        "theme-polaroid",
+        "theme-forest",
+        "theme-crimson",
+        "theme-gold",
+        "theme-midnight",
+      ];
+
+      document.getElementById("introTo").textContent = `Para ${CONFIG.para}`;
+      document.getElementById("introFrom").textContent =
+        `De parte de ${CONFIG.de}`;
+      document.getElementById("envelopeHandwriting").textContent =
+        `Para ${CONFIG.para}`;
+      document.getElementById("surpriseText").innerHTML =
+        `${CONFIG.de} te ha preparado <strong>24 cartas</strong>, una para cada día de diciembre`;
+      document.getElementById("calTo").textContent = CONFIG.para;
+      document.getElementById("calSubtitle").textContent = CONFIG.subtitulo;
+      document.getElementById("calFrom").textContent =
+        `Lo ha preparado ${CONFIG.de}`;
+
+      const STORAGE_KEY = "adviento_mosaico_abiertos_v1";
+      let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      // Por defecto bloqueado por fecha real de diciembre (1 al 24)
+      let unlockAllMode = false;
+
+      const introScreen = document.getElementById("introScreen");
+      const envelope = document.getElementById("envelope");
+      const waxSeal = document.getElementById("waxSeal");
+      const surpriseOverlay = document.getElementById("surpriseOverlay");
+      const calendarPage = document.getElementById("calendarPage");
+      const adventBoard = document.getElementById("adventBoard");
+      const dotsBar = document.getElementById("dotsBar");
+      const toggleLockModeBtn = document.getElementById("toggleLockModeBtn");
+
+      toggleLockModeBtn.textContent = unlockAllMode
+        ? "Modo prueba: Todo abierto"
+        : "Modo real: Bloqueado por fecha";
+
+      waxSeal.addEventListener("click", () => {
+        envelope.classList.add("opening");
+        setTimeout(() => {
+          surpriseOverlay.classList.add("visible");
+        }, 650);
+
+        setTimeout(() => {
+          introScreen.classList.add("hidden");
+          surpriseOverlay.classList.remove("visible");
+          calendarPage.classList.add("visible");
+        }, 2800);
+      });
+
+      document
+        .getElementById("replayIntroBtn")
+        .addEventListener("click", () => {
+          envelope.classList.remove("opening");
+          calendarPage.classList.remove("visible");
+          introScreen.classList.remove("hidden");
+        });
+
+      function isUnlocked(day) {
+        if (unlockAllMode) return true;
+        const now = new Date();
+        // Mes 11 = Diciembre en JavaScript
+        return now.getMonth() === 11 && now.getDate() >= day;
+      }
+
+      function renderBoard() {
+        adventBoard.innerHTML = "";
+        dotsBar.innerHTML = "";
+
+        BOARD_LAYOUT.forEach((slot) => {
+          const unlocked = isUnlocked(slot.day);
+          const opened = openedDays.includes(slot.day);
+
+          const tile = document.createElement("div");
+          tile.className = `tile ${slot.style}`;
+          tile.style.gridColumn = slot.col;
+          tile.style.gridRow = slot.row;
+
+          if (opened) tile.classList.add("opened");
+          if (!unlocked) tile.classList.add("locked");
+
+          const num = document.createElement("div");
+          num.className = "tile-num";
+          num.textContent = slot.day;
+          tile.appendChild(num);
+
+          if (slot.phrase) {
+            const phrase = document.createElement("div");
+            phrase.className = "tile-phrase";
+            phrase.textContent = slot.phrase;
+            tile.appendChild(phrase);
+          }
+
+          if (slot.isTree) {
+            tile.insertAdjacentHTML(
+              "beforeend",
+              `
+            <svg class="tree-svg" viewBox="0 0 120 175" fill="none">
+              <rect x="52" y="145" width="16" height="22" rx="2" fill="#7c4a27"/>
+              <polygon points="60,28 18,148 102,148" fill="#235c32"/>
+              <polygon points="60,28 32,102 88,102" fill="#2b6e3d"/>
+              <polygon points="60,28 42,68 78,68" fill="#348249"/>
+              <path d="M36 92 Q60 105 84 92" stroke="#f2c572" stroke-width="2" fill="none"/>
+              <path d="M24 128 Q60 144 96 128" stroke="#f2c572" stroke-width="2" fill="none"/>
+              <circle cx="48" cy="78" r="3.5" fill="#e05a6d"/>
+              <circle cx="72" cy="84" r="3.5" fill="#f2c572"/>
+              <circle cx="40" cy="116" r="4" fill="#f2c572"/>
+              <circle cx="64" cy="112" r="3.5" fill="#7cd4ff"/>
+              <circle cx="82" cy="122" r="4" fill="#e05a6d"/>
+              <polygon points="60,6 65,18 78,18 68,26 72,38 60,30 48,38 52,26 42,18 55,18" fill="#f7cf68"/>
+            </svg>
+          `,
+            );
+          }
+
+          tile.addEventListener("click", () => {
+            if (!unlocked) {
+              tile.animate(
+                [
+                  { transform: "translateX(-4px)" },
+                  { transform: "translateX(4px)" },
+                  { transform: "translateX(0)" },
+                ],
+                { duration: 220 },
+              );
+              return;
+            }
+            openLetter(slot.day);
+          });
+
+          adventBoard.appendChild(tile);
+        });
+
+        const totalDots = 18;
+        const litDots = Math.round((openedDays.length / 24) * totalDots);
+        for (let i = 0; i < totalDots; i++) {
+          const dot = document.createElement("span");
+          dot.className = "dot" + (i < litDots ? " active" : "");
+          dotsBar.appendChild(dot);
+        }
+      }
+
+      const letterBackdrop = document.getElementById("letterBackdrop");
+      const letterCard = document.querySelector(".letter-card");
+      const letterBadge = document.getElementById("letterBadge");
+      const letterTitle = document.getElementById("letterTitle");
+      const letterPhoto = document.getElementById("letterPhoto");
+      const letterVideo = document.getElementById("letterVideo");
+      const letterAudio = document.getElementById("letterAudio");
+      const letterPoem = document.getElementById("letterPoem");
+      const letterBody = document.getElementById("letterBody");
+
+      function closeLetterModal() {
+        letterVideo.pause();
+        letterVideo.removeAttribute("src");
+        letterVideo.load();
+
+        letterAudio.pause();
+        letterAudio.removeAttribute("src");
+        letterAudio.load();
+
+        letterBackdrop.classList.remove("open");
+      }
+
+      function openLetter(day) {
+        const data = CARTAS[day];
+        if (!openedDays.includes(day)) {
+          openedDays.push(day);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+          renderBoard();
+        }
+
+        letterCard.classList.remove(...CARD_THEMES);
+        const chosenTheme =
+          data.theme || CARD_THEMES[(day - 1) % CARD_THEMES.length];
+        letterCard.classList.add(chosenTheme);
+
+        letterBadge.textContent = `${day} de Diciembre`;
+        letterTitle.textContent = data.title;
+        letterPoem.textContent = `"${data.poem}"`;
+        letterBody.textContent = data.text || "";
+        letterBody.style.display = data.text ? "block" : "none";
+
+        if (data.photo) {
+          letterPhoto.src = data.photo;
+          letterPhoto.alt = data.title;
+          letterPhoto.style.display = "block";
+          letterPhoto.onerror = () => {
+            letterPhoto.style.display = "none";
+          };
+        } else {
+          letterPhoto.style.display = "none";
+        }
+
+        if (data.video) {
+          letterVideo.src = data.video;
+          letterVideo.style.display = "block";
+          letterVideo.onerror = () => {
+            letterVideo.style.display = "none";
+          };
+        } else {
+          letterVideo.pause();
+          letterVideo.removeAttribute("src");
+          letterVideo.style.display = "none";
+        }
+
+        if (data.audio) {
+          letterAudio.src = data.audio;
+          letterAudio.style.display = "block";
+          letterAudio.onerror = () => {
+            letterAudio.style.display = "none";
+          };
+        } else {
+          letterAudio.pause();
+          letterAudio.removeAttribute("src");
+          letterAudio.style.display = "none";
+        }
+
+        letterBackdrop.classList.add("open");
+      }
+
+      document
+        .getElementById("closeLetterBtn")
+        .addEventListener("click", closeLetterModal);
+
+      letterBackdrop.addEventListener("click", (e) => {
+        if (e.target === letterBackdrop) closeLetterModal();
+      });
+
+      toggleLockModeBtn.addEventListener("click", () => {
+        unlockAllMode = !unlockAllMode;
+        toggleLockModeBtn.textContent = unlockAllMode
+          ? "Modo prueba: Todo abierto"
+          : "Modo real: Bloqueado por fecha";
+        renderBoard();
+      });
+
+      document
+        .getElementById("resetProgressBtn")
+        .addEventListener("click", () => {
+          openedDays = [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+          renderBoard();
+        });
+
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let flakes = [];
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeSnow);
+      resizeSnow();
+
+      for (let i = 0; i < 48; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 3 + 1.2,
+          speed: Math.random() * 0.7 + 0.3,
+          drift: Math.random() * 0.6 - 0.3,
+        });
+      }
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.fill();
+        requestAnimationFrame(animateSnow);
+      }
+
+      animateSnow();
+      renderBoard();
+    </script>
+  </body>
+</html>
