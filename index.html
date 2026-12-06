@@ -349,6 +349,19 @@
           </div>
         </div>
         <hr id="ticketDivider" class="ticket-divider" style="display: none" />
+        <div id="minigameBox" class="minigame-box" style="display: none">
+          <p id="minigamePrompt" class="minigame-prompt"></p>
+          <div id="minigameGrid" class="minigame-grid"></div>
+          <p id="minigameStatus" class="minigame-status"></p>
+          <div
+            id="minigameReveal"
+            class="minigame-reveal"
+            style="display: none"
+          >
+            <span class="minigame-reveal-tag">💖 ¡Lo encontraste! 💖</span>
+            <p id="minigameSecretQuestion" class="minigame-secret-question"></p>
+          </div>
+        </div>
         <p id="letterBody" class="letter-body"></p>
         <button id="closeLetterBtn" class="letter-close">
           Guardar recuerdo
@@ -511,24 +524,29 @@
           poem: "Si hoy no estoy a tu lado, escucha mi voz y recuerda cuánto te amo. Quería dejarte este audio para que escuches de mi propia boca lo mucho que te amo y lo importante que eres para mí. No importa qué pase ni qué día sea: siempre voy a estar contigo.",
         },
         8: {
-          title: "Nuestros antojos compartidos",
-          photo: "images/antojo-compartido.jpg",
-          theme: "theme-polaroid",
-          poem: "Compartir algo rico contigo siempre sabe mejor.",
-          text: "Entre antojos, charlas y momentos simples, guardo cada instante en el que nos sentamos a disfrutar juntos.",
+          title: "La película que no vi por mirarte",
+          theme: "theme-midnight",
+          poem: "En medio de la sala, con la pantalla brillando, la película pasaba y yo apenas la seguía; cuando por fin te dije lo que sentía, me quedé enganchado en tus lindos ojos.",
+          text: "Recuerdo ese dia que entre abrazos y risas me perdi en tu mirada, quien iba a saber que un TE QUIERO se volveria un TE AMO. Esa declaracion hermosa en el cine es uno de mis mayores recuerdo que apreciare toda la vida ya que fue el inicio de una linda y maravillosa historia de amor 💕",
         },
         9: {
-          title: "Siempre en mi mente",
-          theme: "theme-gold",
-          poem: "Eres un pensamiento bonito que me acompaña a todas partes.",
-          text: "A veces estoy en medio de cualquier cosa, me acuerdo de ti y sin darme cuenta me sale una sonrisa.",
+          title: "Vale Libre: Retos y Peticiones",
+          theme: "theme-voucher",
+          plan: "Retos y todo lo que me pidas",
+          vigencia: "Solo por 24 horas (todo el Día 9)",
+          poem: "Hoy el mando es tuyo: pídemelo todo o ponme a prueba.",
+          text: "Durante todo el 9 de diciembre tienes pase libre para pedirme lo que quieras o lanzarme los retos que se te ocurran. ¡Aprovecha que vence a las 24 horas!",
         },
         10: {
-          title: "Nuestra complicidad",
-          photo: "images/risas-juntos.jpg",
-          theme: "theme-polaroid",
-          poem: "Tenemos ese lenguaje propio de miradas, bromas y confianza.",
-          text: "Qué bonito es poder reírnos de tonterías, entendernos rápido y sentir esa confianza que no se fuerza.",
+          title: "Encuentra mi corazón escondido",
+          theme: "theme-gold",
+          poem: "Toca las casillas navideñas para encontrar el escondite y descubrir mi pregunta ✨",
+          minigame: {
+            prompt:
+              "Uno de estos 6 escondites guarda lo que quiero preguntarte. ¡Búscalo!",
+            secretQuestion: "¿Quieres ser mi 24 de Diciembre?",
+          },
+          text: "Porque contigo cada día de diciembre se siente como celebrar algo bonito, y quiero seguir caminando a tu lado.",
         },
         11: {
           title: "Tu voz y tus palabras",
@@ -627,6 +645,7 @@
         "theme-gold",
         "theme-midnight",
         "theme-ticket",
+        "theme-voucher",
       ];
 
       document.getElementById("introTo").textContent = `Para ${CONFIG.para}`;
@@ -785,7 +804,79 @@
       const ticketPlan = document.getElementById("ticketPlan");
       const ticketValid = document.getElementById("ticketValid");
       const ticketDivider = document.getElementById("ticketDivider");
+      const minigameBox = document.getElementById("minigameBox");
+      const minigamePrompt = document.getElementById("minigamePrompt");
+      const minigameGrid = document.getElementById("minigameGrid");
+      const minigameStatus = document.getElementById("minigameStatus");
+      const minigameReveal = document.getElementById("minigameReveal");
+      const minigameSecretQuestion = document.getElementById(
+        "minigameSecretQuestion",
+      );
       const letterBody = document.getElementById("letterBody");
+
+      const HIDING_ICONS = ["🎁", "🎄", "⭐", "🔔", "❄️", "🎀"];
+      const MISS_MESSAGES = [
+        "Aquí solo hay nieve... ¡sigue buscando! ❄️",
+        "Casi, por aquí no está. ¡Prueba otra casilla! ✨",
+        "Solo un cascabel por aquí... ¡cerca! 🔔",
+        "¡Uy! Este regalo está vacío, busca de nuevo 🎁",
+        "¡Sigue intentando, ya casi lo encuentras! 💕",
+      ];
+
+      let activeMinigame = null;
+
+      function setupMinigame(config, dataText) {
+        activeMinigame = {
+          secretQuestion: config.secretQuestion,
+          dataText: dataText || "",
+          winningIndex: Math.floor(Math.random() * HIDING_ICONS.length),
+          solved: false,
+          tries: 0,
+        };
+
+        minigameBox.style.display = "block";
+        minigamePrompt.textContent = config.prompt;
+        minigameStatus.textContent = "Elige una casilla para empezar";
+        minigameReveal.style.display = "none";
+        letterBody.style.display = "none";
+        minigameGrid.innerHTML = "";
+
+        HIDING_ICONS.forEach((icon, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "minigame-slot";
+          btn.textContent = icon;
+          btn.setAttribute("aria-label", `Escondite ${idx + 1}`);
+
+          btn.addEventListener("click", () => {
+            if (!activeMinigame || activeMinigame.solved) return;
+            if (btn.classList.contains("checked")) return;
+
+            activeMinigame.tries += 1;
+            btn.classList.add("checked");
+
+            if (idx === activeMinigame.winningIndex) {
+              activeMinigame.solved = true;
+              btn.classList.add("found");
+              btn.textContent = "💖";
+              minigameStatus.textContent = `¡Acertaste al intento #${activeMinigame.tries}!`;
+              minigameSecretQuestion.textContent =
+                activeMinigame.secretQuestion;
+              minigameReveal.style.display = "block";
+              if (activeMinigame.dataText) {
+                letterBody.style.display = "block";
+              }
+            } else {
+              btn.classList.add("miss");
+              btn.textContent = "✖";
+              const msgIdx = (activeMinigame.tries - 1) % MISS_MESSAGES.length;
+              minigameStatus.textContent = MISS_MESSAGES[msgIdx];
+            }
+          });
+
+          minigameGrid.appendChild(btn);
+        });
+      }
 
       function closeLetterModal() {
         letterVideo.pause();
@@ -796,6 +887,7 @@
         letterAudio.removeAttribute("src");
         letterAudio.load();
 
+        activeMinigame = null;
         letterBackdrop.classList.remove("open");
       }
 
@@ -812,7 +904,12 @@
           data.theme || CARD_THEMES[(day - 1) % CARD_THEMES.length];
         letterCard.classList.add(chosenTheme);
 
-        const isTicket = chosenTheme === "theme-ticket";
+        const isTicket =
+          chosenTheme === "theme-ticket" || chosenTheme === "theme-voucher";
+        ticketHeader.textContent =
+          chosenTheme === "theme-voucher"
+            ? "VALE ESPECIAL · 24 HORAS"
+            : "VALE ESPECIAL DE INVITACIÓN";
         ticketHeader.style.display = isTicket ? "block" : "none";
         ticketMeta.style.display = isTicket ? "grid" : "none";
         ticketDivider.style.display = isTicket ? "block" : "none";
@@ -830,7 +927,14 @@
         letterTitle.textContent = data.title;
         letterPoem.textContent = `"${data.poem}"`;
         letterBody.textContent = data.text || "";
-        letterBody.style.display = data.text ? "block" : "none";
+
+        if (data.minigame) {
+          setupMinigame(data.minigame, data.text);
+        } else {
+          activeMinigame = null;
+          minigameBox.style.display = "none";
+          letterBody.style.display = data.text ? "block" : "none";
+        }
 
         if (data.photo) {
           letterPhoto.src = data.photo;
