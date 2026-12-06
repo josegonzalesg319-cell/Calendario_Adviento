@@ -968,11 +968,13 @@ body {
   background: #b52635;
 }
 
-.minigame-box {
-  background: rgba(255, 255, 255, 0.78);
+#minigameBox.minigame-box {
+  display: block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
   border: 1.5px dashed #d65d82;
   border-radius: 16px;
-  padding: 1rem;
+  padding: 1rem 0.85rem;
   margin-bottom: 1.1rem;
   text-align: center;
 }
@@ -985,23 +987,28 @@ body {
   margin-bottom: 0.85rem;
 }
 
-.minigame-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.55rem;
-  margin-bottom: 0.75rem;
+#minigameGrid.minigame-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.65rem !important;
+  width: 100% !important;
+  margin: 0.75rem 0 !important;
 }
 
-.minigame-slot {
-  height: 58px;
+#minigameGrid .minigame-slot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  padding: 0 !important;
   border-radius: 14px;
   border: 1.5px solid #e39ab2;
   background: linear-gradient(160deg, #fff5f8 0%, #ffd6e6 100%);
-  font-size: 1.55rem;
+  font-size: 1.55rem !important;
+  line-height: 1 !important;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-shadow: 0 4px 10px rgba(94, 39, 65, 0.12);
   transition:
     transform 0.18s ease,
@@ -1009,21 +1016,21 @@ body {
     opacity 0.2s ease;
 }
 
-.minigame-slot:hover:not(.checked) {
+#minigameGrid .minigame-slot:hover:not(.checked) {
   transform: scale(1.05);
   background: linear-gradient(160deg, #ffffff 0%, #ffc4db 100%);
 }
 
-.minigame-slot.miss {
+#minigameGrid .minigame-slot.miss {
   background: #f0dce4;
   border-color: #cca9b8;
   color: #8c6476;
-  font-size: 1.1rem;
+  font-size: 1.1rem !important;
   opacity: 0.65;
   cursor: default;
 }
 
-.minigame-slot.found {
+#minigameGrid .minigame-slot.found {
   background: linear-gradient(155deg, #ff5e7e 0%, #c5293b 100%);
   border-color: #8f1d2c;
   transform: scale(1.06);
