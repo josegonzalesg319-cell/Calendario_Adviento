@@ -449,6 +449,63 @@
               <p id="quizFinalNote" class="quiz-reward-note"></p>
             </div>
           </div>
+          <div id="layeredBox" class="layered-box" style="display: none">
+            <p id="layeredLead" class="layered-lead"></p>
+            <button type="button" id="layeredRevealBtn" class="layered-btn">
+              Desplegar carta completa ✨
+            </button>
+            <div
+              id="layeredContent"
+              class="layered-content"
+              style="display: none"
+            >
+              <p id="layeredSecret" class="layered-secret"></p>
+            </div>
+          </div>
+          <div id="capsuleBox" class="capsule-box" style="display: none">
+            <div id="capsuleTabs" class="capsule-tabs"></div>
+            <div id="capsulePanel" class="capsule-panel"></div>
+          </div>
+          <div
+            id="constellationBox"
+            class="constellation-box"
+            style="display: none"
+          >
+            <div class="constellation-top">
+              <span id="constellationCounter" class="constellation-counter">
+                0 / 5 estrellas encendidas
+              </span>
+            </div>
+            <div id="constellationStars" class="constellation-stars"></div>
+            <div id="constellationDetail" class="constellation-detail">
+              Toca cada estrella para encender lo que admiro de ti ✨
+            </div>
+            <div
+              id="constellationFinale"
+              class="constellation-finale"
+              style="display: none"
+            ></div>
+          </div>
+          <div id="keepsakeBox" class="keepsake-box" style="display: none">
+            <p id="keepsakeNote" class="keepsake-note"></p>
+            <button type="button" id="keepsakeSaveBtn" class="keepsake-btn">
+              Guardar en mi bolsillo 💕
+            </button>
+            <p
+              id="keepsakeStamp"
+              class="keepsake-stamp"
+              style="display: none"
+            ></p>
+          </div>
+          <div id="customPassBox" class="custom-pass-box" style="display: none">
+            <p id="customPassPrompt" class="custom-pass-prompt"></p>
+            <div id="customPassOptions" class="custom-pass-options"></div>
+            <div
+              id="customPassSummary"
+              class="custom-pass-summary"
+              style="display: none"
+            ></div>
+          </div>
           <p id="letterBody" class="letter-body"></p>
         </div>
 
@@ -756,36 +813,119 @@
           text: "",
         },
         16: {
-          title: "Refugio en tus brazos",
+          title: "Refugio en tus brazos · El pulso de lo que siento",
           photo: "images/abrazo.jpg",
-          theme: "theme-polaroid",
-          poem: "Un abrazo tuyo acomoda lo que estaba desordenado.",
-          text: "Ahí cabe todo: el cariño, la calma y esa certeza de que estamos juntos en esto.",
+          theme: "theme-midnight",
+          poem: "Cuando todo afuera corre deprisa, tu presencia se vuelve el lugar donde respiro tranquilo.",
+          layeredLetter: {
+            lead: "Hay sentimientos que merecen leerse con calma, capa por capa, como un latido que se queda.",
+            buttonLabel: "Abrir lo más profundo de esta carta ✨",
+            secret:
+              "Alexandra, estar contigo me da una paz que no había sentido antes. En tus brazos no hace falta aparentar nada: me siento escuchado, cuidado y profundamente agradecido por tenerte a mi lado. Quiero que sepas que eres mi refugio favorito y una de las cosas más bonitas que me han pasado.",
+          },
+          text: "Te amo con todo mi corazón y cada día confirmo lo feliz que me hace haberte encontrado.",
         },
         17: {
-          title: "Lo que crezco contigo",
+          title: "Cápsula del tiempo de nuestra historia",
           theme: "theme-gold",
-          poem: "A tu lado aprendo a cuidar mejor y a valorar lo real.",
-          text: "Gracias por inspirarme, por tu paciencia y por ayudarme a ser mejor persona sin necesidad de exigirlo.",
+          poem: "Guardamos hoy lo que sentimos para mirarlo con ternura cuando sigamos creciendo juntos.",
+          timeCapsule: {
+            tabs: [
+              {
+                label: "Hoy",
+                heading: "Lo que valoro en este momento",
+                body: "Me encanta la naturalidad con la que nos entendemos, las risas que nacen sin planearlas y lo bien que se siente saber que contamos el uno con el otro.",
+              },
+              {
+                label: "Próximo mes",
+                heading: "Lo que me ilusiona vivir contigo",
+                body: "Seguir sumando paseos, conversaciones largas, fotos nuevas y momentos sencillos donde el tiempo parezca ir a nuestro favor.",
+              },
+              {
+                label: "Más adelante",
+                heading: "Lo que sueño construir a tu lado",
+                body: "Una historia firme, llena de respeto, complicidad y cariño verdadero, donde cada etapa nos encuentre eligiéndonos con las mismas ganas.",
+              },
+            ],
+          },
+          text: "Esta cápsula guarda un pedazo de lo que siento por ti hoy, Alexandra. 💖",
         },
         18: {
-          title: "Ilusión por lo que viene",
+          title: "Constelación de 5 luces que admiro de ti",
           photo: "images/planes-pendientes.jpg",
           theme: "theme-midnight",
-          poem: "Mirar el futuro sabiendo que vas conmigo hace que todo ilusione más.",
-          text: "Todavía nos faltan muchos paseos, risas, fotos y sueños por cumplir. Qué emoción saber que tenemos tanto por vivir.",
+          poem: "Cada estrella aquí representa una luz tuya que ilumina nuestra historia.",
+          constellation: {
+            stars: [
+              {
+                name: "Calidez",
+                text: "Tienes una forma dulce y cercana de estar que hace que cualquiera se sienta bienvenido.",
+              },
+              {
+                name: "Autenticidad",
+                text: "Eres tú misma sin máscaras, y esa verdad tuya me enamora cada día más.",
+              },
+              {
+                name: "Cuidado",
+                text: "Se nota en los detalles cómo piensas en los demás y cuidas lo que importa.",
+              },
+              {
+                name: "Complicidad",
+                text: "Bastan una mirada o un chiste nuestro para que nos entendamos al instante.",
+              },
+              {
+                name: "Luz propia",
+                text: "Iluminas los días de diciembre con tu sonrisa y tu manera de ver la vida.",
+              },
+            ],
+            finale:
+              "Al encender las 5 estrellas se forma lo que más me ilusiona: caminar contigo hacia todo lo bonito que aún nos espera, Alexandra. ✨💖",
+          },
+          text: "",
         },
         19: {
-          title: "Tu cariño de cada día",
-          theme: "theme-forest",
-          poem: "Tu amor se nota en cómo cuidas, acompañas y estás.",
-          text: "Gracias por cada muestra de cariño, por tu tiempo y por hacerme sentir tan querido.",
+          title: "Postal de bolsillo para cuando me extrañes",
+          theme: "theme-orchid",
+          poem: "Aunque la distancia o el día nos separen por un rato, mi cariño siempre viaja contigo.",
+          pocketKeepsake: {
+            note: "Guarda esta postal como un recordatorio de bolsillo: si hoy no estamos frente a frente, cierro los ojos, pienso en tu sonrisa y me siento cerca de ti. Nunca dudes de lo mucho que me importas ni de las ganas que siempre tengo de volverte a ver.",
+            buttonLabel: "Guardar postal en mi bolsillo 💕",
+            stampedText:
+              "Postal guardada con cariño · Enviada desde el corazón de Emanuel para Alexandra 💌",
+          },
+          text: "Nos vemos pronto para darnos ese abrazo pendiente. Te amo muchísimo.",
         },
         20: {
-          title: "Tu compañía lo cambia todo",
-          theme: "theme-crimson",
-          poem: "Contigo, hasta lo más simple cobra sentido.",
-          text: "A veces no hace falta hacer un gran plan; basta con estar juntos para que el momento ya valga la pena.",
+          title: "Pase dorado · Cita a medida para ti",
+          theme: "theme-ticket",
+          plan: "Cita especial elegida por ti",
+          vigencia: "Diciembre · Cita romántica a tu gusto",
+          poem: "Tú eliges el estilo de nuestra cita especial y yo me encargo de prepararla con todo cariño.",
+          customPass: {
+            prompt:
+              "Elige cómo quieres que sea nuestro próximo encuentro especial:",
+            options: [
+              {
+                id: "tarde-tranquila",
+                title: "Tarde tranquila y charla sin prisas",
+                detail:
+                  "Un espacio calmado para conversar de todo, reírnos y disfrutar de estar juntos sin mirar el reloj.",
+              },
+              {
+                id: "antojo-paseo",
+                title: "Paseo bajo las luces + antojo dulce",
+                detail:
+                  "Caminar juntos disfrutando de diciembre y compartir algo rico que te encante.",
+              },
+              {
+                id: "sorpresa-emanuel",
+                title: "Sorpresa planeada por mí para consentirte",
+                detail:
+                  "Déjalo en mis manos: prepararé un detalle y un plan pensado especialmente para verte sonreír.",
+              },
+            ],
+          },
+          text: "Este pase es mío contigo, Alexandra. Cuando digas, lo hacemos realidad. 💕",
         },
         21: {
           title: "Gracias por existir",
@@ -1018,6 +1158,33 @@
       const quizClueReward = document.getElementById("quizClueReward");
       const quizClueText = document.getElementById("quizClueText");
       const quizFinalNote = document.getElementById("quizFinalNote");
+      const layeredBox = document.getElementById("layeredBox");
+      const layeredLead = document.getElementById("layeredLead");
+      const layeredRevealBtn = document.getElementById("layeredRevealBtn");
+      const layeredContent = document.getElementById("layeredContent");
+      const layeredSecret = document.getElementById("layeredSecret");
+      const capsuleBox = document.getElementById("capsuleBox");
+      const capsuleTabs = document.getElementById("capsuleTabs");
+      const capsulePanel = document.getElementById("capsulePanel");
+      const constellationBox = document.getElementById("constellationBox");
+      const constellationCounter = document.getElementById(
+        "constellationCounter",
+      );
+      const constellationStars = document.getElementById("constellationStars");
+      const constellationDetail = document.getElementById(
+        "constellationDetail",
+      );
+      const constellationFinale = document.getElementById(
+        "constellationFinale",
+      );
+      const keepsakeBox = document.getElementById("keepsakeBox");
+      const keepsakeNote = document.getElementById("keepsakeNote");
+      const keepsakeSaveBtn = document.getElementById("keepsakeSaveBtn");
+      const keepsakeStamp = document.getElementById("keepsakeStamp");
+      const customPassBox = document.getElementById("customPassBox");
+      const customPassPrompt = document.getElementById("customPassPrompt");
+      const customPassOptions = document.getElementById("customPassOptions");
+      const customPassSummary = document.getElementById("customPassSummary");
       const letterBody = document.getElementById("letterBody");
 
       const HIDING_ICONS = ["🎁", "🎄", "⭐", "🔔", "❄️", "🎀"];
@@ -1227,6 +1394,152 @@
         };
 
         renderQuizStep();
+      }
+
+      function setupLayeredLetter(config, dataText) {
+        layeredBox.style.display = "block";
+        layeredLead.textContent = config.lead || "";
+        layeredRevealBtn.textContent =
+          config.buttonLabel || "Desplegar carta completa ✨";
+        layeredRevealBtn.style.display = "inline-block";
+        layeredSecret.textContent = config.secret || "";
+        layeredContent.style.display = "none";
+        letterBody.style.display = "none";
+
+        layeredRevealBtn.onclick = () => {
+          layeredContent.style.display = "block";
+          layeredRevealBtn.style.display = "none";
+          if (dataText) {
+            letterBody.style.display = "block";
+          }
+        };
+      }
+
+      function setupTimeCapsule(config, dataText) {
+        const tabs = config.tabs || [];
+        capsuleBox.style.display = "block";
+        capsuleTabs.innerHTML = "";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        function selectTab(idx) {
+          const item = tabs[idx];
+          if (!item) return;
+          capsuleTabs.querySelectorAll(".capsule-tab").forEach((btn, i) => {
+            btn.classList.toggle("active", i === idx);
+          });
+          capsulePanel.innerHTML = `
+            <div class="capsule-heading">${item.heading}</div>
+            <p class="capsule-text">${item.body}</p>
+          `;
+        }
+
+        tabs.forEach((tab, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "capsule-tab";
+          btn.textContent = tab.label;
+          btn.addEventListener("click", () => selectTab(idx));
+          capsuleTabs.appendChild(btn);
+        });
+
+        if (tabs.length) selectTab(0);
+      }
+
+      function setupConstellation(config, dataText) {
+        const stars = config.stars || [];
+        const lit = new Set();
+        constellationBox.style.display = "block";
+        constellationStars.innerHTML = "";
+        constellationFinale.style.display = "none";
+        constellationFinale.textContent = config.finale || "";
+        constellationDetail.textContent =
+          "Toca cada estrella para encender lo que admiro de ti ✨";
+        letterBody.style.display = "none";
+
+        function refreshCounter() {
+          constellationCounter.textContent = `${lit.size} / ${stars.length} estrellas encendidas`;
+          if (lit.size === stars.length && stars.length > 0) {
+            constellationFinale.style.display = "block";
+            if (dataText) {
+              letterBody.style.display = "block";
+            }
+          }
+        }
+
+        stars.forEach((starItem, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "constellation-star";
+          btn.textContent = "✦";
+          btn.setAttribute("aria-label", starItem.name);
+
+          btn.addEventListener("click", () => {
+            lit.add(idx);
+            constellationStars
+              .querySelectorAll(".constellation-star")
+              .forEach((el) => el.classList.remove("current"));
+            btn.classList.add("lit", "current");
+            btn.textContent = "★";
+            constellationDetail.innerHTML = `
+              <strong>${starItem.name}:</strong> ${starItem.text}
+            `;
+            refreshCounter();
+          });
+
+          constellationStars.appendChild(btn);
+        });
+
+        refreshCounter();
+      }
+
+      function setupPocketKeepsake(config, dataText) {
+        keepsakeBox.style.display = "block";
+        keepsakeNote.textContent = config.note || "";
+        keepsakeSaveBtn.textContent =
+          config.buttonLabel || "Guardar en mi bolsillo 💕";
+        keepsakeSaveBtn.disabled = false;
+        keepsakeStamp.style.display = "none";
+        keepsakeStamp.textContent = config.stampedText || "";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        keepsakeSaveBtn.onclick = () => {
+          keepsakeSaveBtn.disabled = true;
+          keepsakeSaveBtn.textContent = "Guardada con cariño ✓";
+          keepsakeStamp.style.display = "block";
+        };
+      }
+
+      function setupCustomPass(config, dataText) {
+        const options = config.options || [];
+        customPassBox.style.display = "block";
+        customPassPrompt.textContent = config.prompt || "";
+        customPassOptions.innerHTML = "";
+        customPassSummary.style.display = "none";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "custom-pass-option";
+          btn.innerHTML = `
+            <span class="custom-pass-opt-title">${opt.title}</span>
+            <span class="custom-pass-opt-desc">${opt.detail}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            customPassOptions
+              .querySelectorAll(".custom-pass-option")
+              .forEach((el) => el.classList.remove("selected"));
+            btn.classList.add("selected");
+            ticketPlan.textContent = opt.title;
+            customPassSummary.style.display = "block";
+            customPassSummary.innerHTML = `
+              <strong>Elección confirmada:</strong> ${opt.title} ✨
+            `;
+          });
+
+          customPassOptions.appendChild(btn);
+        });
       }
 
       // 0 = libre, 1 = muro, 2 = inicio, 3 = meta, 4 = corazón, 5 = chispita
@@ -1575,6 +1888,36 @@
           quizBox.style.display = "none";
         }
 
+        if (data.layeredLetter) {
+          setupLayeredLetter(data.layeredLetter, data.text);
+        } else {
+          layeredBox.style.display = "none";
+        }
+
+        if (data.timeCapsule) {
+          setupTimeCapsule(data.timeCapsule, data.text);
+        } else {
+          capsuleBox.style.display = "none";
+        }
+
+        if (data.constellation) {
+          setupConstellation(data.constellation, data.text);
+        } else {
+          constellationBox.style.display = "none";
+        }
+
+        if (data.pocketKeepsake) {
+          setupPocketKeepsake(data.pocketKeepsake, data.text);
+        } else {
+          keepsakeBox.style.display = "none";
+        }
+
+        if (data.customPass) {
+          setupCustomPass(data.customPass, data.text);
+        } else {
+          customPassBox.style.display = "none";
+        }
+
         if (data.anniversaryQuest) {
           if (data.audio) {
             letterAudio.src = data.audio;
@@ -1590,11 +1933,22 @@
           return;
         }
 
+        const hasCustomInteractive = Boolean(
+          data.minigame ||
+          data.reasonsList ||
+          data.relationshipQuiz ||
+          data.layeredLetter ||
+          data.timeCapsule ||
+          data.constellation ||
+          data.pocketKeepsake ||
+          data.customPass,
+        );
+
         activeQuest = null;
         gameStage.style.display = "none";
         musicalLetterStage.style.display = "block";
         letterPoem.style.display = data.poem ? "block" : "none";
-        if (!data.minigame && !data.reasonsList && !data.relationshipQuiz) {
+        if (!hasCustomInteractive) {
           letterBody.style.display = data.text ? "block" : "none";
         }
 

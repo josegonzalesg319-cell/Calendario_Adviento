@@ -1399,6 +1399,329 @@ body {
   padding: 0.65rem 0.75rem;
 }
 
+.layered-box,
+.capsule-box,
+.constellation-box,
+.keepsake-box,
+.custom-pass-box {
+  background: rgba(255, 248, 251, 0.94);
+  border: 1.5px solid rgba(214, 93, 130, 0.45);
+  border-radius: 18px;
+  padding: 1.05rem 0.95rem;
+  margin-bottom: 1.15rem;
+  text-align: center;
+  color: #3b1828;
+  box-shadow: 0 10px 24px rgba(58, 20, 38, 0.12);
+}
+
+.layered-lead {
+  font-size: 0.92rem;
+  line-height: 1.52;
+  margin-bottom: 0.88rem;
+  color: #4a2136;
+}
+
+.layered-btn,
+.keepsake-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: linear-gradient(155deg, #e04358 0%, #a82034 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 224, 234, 0.55);
+  border-radius: 999px;
+  padding: 0.62rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 6px 16px rgba(168, 32, 52, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.layered-btn:hover,
+.keepsake-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 9px 20px rgba(168, 32, 52, 0.38);
+}
+
+.layered-btn:active,
+.keepsake-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.keepsake-btn:disabled {
+  background: linear-gradient(155deg, #52916c 0%, #386b4d 100%);
+  border-color: rgba(226, 250, 236, 0.65);
+  color: #ffffff;
+  cursor: default;
+  box-shadow: 0 4px 10px rgba(56, 107, 77, 0.22);
+}
+
+.layered-content {
+  margin-top: 0.9rem;
+  background: linear-gradient(165deg, #fff9fb 0%, #ffe8f1 100%);
+  border: 1px solid #e6a8c1;
+  border-radius: 14px;
+  padding: 0.9rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  animation: cardUnfold 0.3s ease;
+}
+
+.layered-secret {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #3b1828;
+}
+
+.capsule-tabs {
+  display: flex;
+  gap: 0.45rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.capsule-tab {
+  border-radius: 999px;
+  border: 1.5px solid #d48c32;
+  background: linear-gradient(160deg, #fffaf0 0%, #f9e6c4 100%);
+  color: #5c330d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.42rem 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(140, 85, 11, 0.12);
+  transition:
+    transform 0.14s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.capsule-tab:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(160deg, #fffdf7 0%, #f5daab 100%);
+}
+
+.capsule-tab.active {
+  background: linear-gradient(155deg, #e5a342 0%, #b87418 100%);
+  color: #ffffff;
+  border-color: #8c550b;
+  box-shadow: 0 5px 12px rgba(184, 116, 24, 0.28);
+}
+
+.capsule-panel {
+  background: linear-gradient(165deg, #fffdf8 0%, #fdf2de 100%);
+  border: 1px solid #e7c288;
+  border-radius: 14px;
+  padding: 0.9rem;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: cardUnfold 0.25s ease;
+}
+
+.capsule-heading {
+  font-family: "Lora", serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #4a2336;
+  margin-bottom: 0.35rem;
+}
+
+.capsule-text {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: #4a2c3a;
+}
+
+.constellation-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.constellation-counter {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b1d34;
+  background: #ffe3ed;
+  border: 1px solid #e59ab4;
+  border-radius: 999px;
+  padding: 0.24rem 0.8rem;
+}
+
+.constellation-stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.constellation-star {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid #d987a9;
+  background: linear-gradient(165deg, #fff7fa 0%, #f6d5e4 100%);
+  color: #8f3a5d;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 4px 10px rgba(94, 39, 65, 0.14),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.constellation-star:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 7px 14px rgba(94, 39, 65, 0.22);
+}
+
+.constellation-star.lit {
+  background: linear-gradient(155deg, #ffe07d 0%, #e09f3e 100%);
+  border-color: #9e6510;
+  color: #3b1828;
+  box-shadow:
+    0 5px 14px rgba(224, 159, 62, 0.36),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.constellation-star.current {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 3px rgba(255, 212, 102, 0.45),
+    0 7px 16px rgba(224, 159, 62, 0.42);
+}
+
+.constellation-detail {
+  background: linear-gradient(165deg, #fff9fb 0%, #ffeaf2 100%);
+  border: 1px solid #ecb2c9;
+  border-radius: 13px;
+  padding: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: #3b1828;
+}
+
+.constellation-finale {
+  margin-top: 0.75rem;
+  background: linear-gradient(155deg, #ffeaf2 0%, #ffd2e4 100%);
+  border: 1.5px solid #d63848;
+  border-radius: 13px;
+  padding: 0.85rem;
+  font-family: "Lora", serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #4a1528;
+  line-height: 1.5;
+  animation: cardUnfold 0.3s ease;
+}
+
+.keepsake-note {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #3e1936;
+  margin-bottom: 0.9rem;
+}
+
+.keepsake-stamp {
+  margin-top: 0.8rem;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #7c245e;
+  background: linear-gradient(160deg, #fff3fa 0%, #fad9ee 100%);
+  border: 1px solid #dfa3cb;
+  border-radius: 11px;
+  padding: 0.62rem 0.78rem;
+  animation: cardUnfold 0.25s ease;
+}
+
+.custom-pass-prompt {
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: #4a2336;
+  margin-bottom: 0.75rem;
+}
+
+.custom-pass-options {
+  display: grid;
+  gap: 0.52rem;
+  text-align: left;
+}
+
+.custom-pass-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 13px;
+  border: 1.5px solid #df8aa7;
+  background: linear-gradient(165deg, #ffffff 0%, #fff2f7 100%);
+  color: #4a2336;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(74, 35, 54, 0.08);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.custom-pass-option:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(165deg, #fff9fb 0%, #ffe4ef 100%);
+  border-color: #d65d82;
+  box-shadow: 0 6px 14px rgba(214, 93, 130, 0.18);
+}
+
+.custom-pass-option.selected {
+  background: linear-gradient(155deg, #de3b4e 0%, #a51e2f 100%);
+  border-color: #7d1320;
+  color: #ffffff;
+  box-shadow: 0 7px 16px rgba(165, 30, 47, 0.3);
+}
+
+.custom-pass-opt-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.custom-pass-opt-desc {
+  font-size: 0.79rem;
+  opacity: 0.92;
+  line-height: 1.4;
+}
+
+.custom-pass-summary {
+  margin-top: 0.75rem;
+  background: linear-gradient(160deg, #fff5f9 0%, #ffe3ee 100%);
+  border: 1px solid #e18eab;
+  border-radius: 11px;
+  padding: 0.62rem 0.78rem;
+  font-size: 0.85rem;
+  color: #4a2336;
+  animation: cardUnfold 0.25s ease;
+}
+
 .game-stage {
   background: rgba(255, 255, 255, 0.88);
   border: 1.5px dashed #d65d82;
@@ -1631,6 +1954,12 @@ body {
 
   .letter-poem {
     font-size: 1.38rem;
+  }
+
+  .constellation-star {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
   }
 
   .game-stage {
