@@ -309,60 +309,149 @@
           VALE ESPECIAL DE INVITACIÓN
         </div>
         <h3 id="letterTitle" class="letter-title"></h3>
-        <img
-          id="letterPhoto"
-          class="letter-photo"
-          alt=""
-          style="display: none"
-        />
-        <video
-          id="letterVideo"
-          class="letter-video"
-          controls
-          playsinline
-          style="display: none"
-        ></video>
-        <audio
-          id="letterAudio"
-          class="letter-audio"
-          controls
-          preload="metadata"
-          style="display: none"
-        ></audio>
-        <p id="letterPoem" class="letter-poem"></p>
-        <div id="ticketMeta" class="ticket-meta" style="display: none">
-          <div class="ticket-row">
-            <span>Invitada:</span>
-            <strong id="ticketTo">Alexandra</strong>
+
+        <div id="gameStage" class="game-stage" style="display: none">
+          <div class="game-hud">
+            <span id="gameHeartsHud" class="game-hud-pill">❤️ 0 / 3</span>
+            <span id="gameStepsHud" class="game-hud-pill">👣 0 pasos</span>
           </div>
-          <div class="ticket-row">
-            <span>Anfitrión:</span>
-            <strong id="ticketFrom">Emanuel</strong>
-          </div>
-          <div class="ticket-row">
-            <span>Plan:</span>
-            <strong id="ticketPlan">Paseo + Comer algo rico</strong>
-          </div>
-          <div class="ticket-row">
-            <span>Vigencia:</span>
-            <strong id="ticketValid">Todo diciembre</strong>
-          </div>
-        </div>
-        <hr id="ticketDivider" class="ticket-divider" style="display: none" />
-        <div id="minigameBox" class="minigame-box" style="display: none">
-          <p id="minigamePrompt" class="minigame-prompt"></p>
-          <div id="minigameGrid" class="minigame-grid"></div>
-          <p id="minigameStatus" class="minigame-status"></p>
+          <p id="gamePrompt" class="game-prompt"></p>
           <div
-            id="minigameReveal"
-            class="minigame-reveal"
-            style="display: none"
-          >
-            <span class="minigame-reveal-tag">💖 ¡Lo encontraste! 💖</span>
-            <p id="minigameSecretQuestion" class="minigame-secret-question"></p>
+            id="gameGrid"
+            class="game-grid"
+            role="grid"
+            aria-label="Minijuego de aniversario"
+          ></div>
+          <div class="game-dpad" aria-label="Controles de dirección">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up">
+              ▲
+            </button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left">
+              ◀
+            </button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down">
+              ▼
+            </button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right">
+              ▶
+            </button>
           </div>
+          <p id="gameStatus" class="game-status"></p>
         </div>
-        <p id="letterBody" class="letter-body"></p>
+
+        <div id="musicalLetterStage" class="musical-letter-stage">
+          <div id="musicalRibbon" class="musical-ribbon" style="display: none">
+            🎵 CARTA MUSICAL DE ANIVERSARIO · 1.er MES 🎵
+          </div>
+          <p id="musicalQuote" class="musical-quote" style="display: none"></p>
+          <img
+            id="letterPhoto"
+            class="letter-photo"
+            alt=""
+            style="display: none"
+          />
+          <video
+            id="letterVideo"
+            class="letter-video"
+            controls
+            playsinline
+            style="display: none"
+          ></video>
+          <audio
+            id="letterAudio"
+            class="letter-audio"
+            controls
+            preload="metadata"
+            style="display: none"
+          ></audio>
+          <p id="letterPoem" class="letter-poem"></p>
+          <div id="ticketMeta" class="ticket-meta" style="display: none">
+            <div class="ticket-row">
+              <span>Invitada:</span>
+              <strong id="ticketTo">Alexandra</strong>
+            </div>
+            <div class="ticket-row">
+              <span>Anfitrión:</span>
+              <strong id="ticketFrom">Emanuel</strong>
+            </div>
+            <div class="ticket-row">
+              <span>Plan:</span>
+              <strong id="ticketPlan">Paseo + Comer algo rico</strong>
+            </div>
+            <div class="ticket-row">
+              <span>Vigencia:</span>
+              <strong id="ticketValid">Todo diciembre</strong>
+            </div>
+          </div>
+          <hr id="ticketDivider" class="ticket-divider" style="display: none" />
+          <div id="minigameBox" class="minigame-box" style="display: none">
+            <p id="minigamePrompt" class="minigame-prompt"></p>
+            <div id="minigameGrid" class="minigame-grid"></div>
+            <p id="minigameStatus" class="minigame-status"></p>
+            <div
+              id="minigameReveal"
+              class="minigame-reveal"
+              style="display: none"
+            >
+              <span class="minigame-reveal-tag">💖 ¡Lo encontraste! 💖</span>
+              <p
+                id="minigameSecretQuestion"
+                class="minigame-secret-question"
+              ></p>
+            </div>
+          </div>
+          <div id="reasonsBox" class="reasons-box" style="display: none">
+            <div class="reasons-header">
+              <span id="reasonsCounter" class="reasons-counter">
+                0 / 13 descubiertas
+              </span>
+              <button
+                type="button"
+                id="revealAllReasonsBtn"
+                class="reasons-all-btn"
+              >
+                Ver todas
+              </button>
+            </div>
+            <div id="reasonsGrid" class="reasons-grid"></div>
+            <div id="reasonCardDisplay" class="reason-card-display">
+              <span class="reason-placeholder">
+                Toca un número del 1 al 13 para descubrir una razón 💕
+              </span>
+            </div>
+          </div>
+          <div id="quizBox" class="quiz-box" style="display: none">
+            <div class="quiz-header">
+              <span id="quizCounter" class="quiz-counter">
+                Pregunta 1 de 7
+              </span>
+              <span id="quizScore" class="quiz-score">0 / 7 acertadas</span>
+            </div>
+            <div id="quizStepDots" class="quiz-step-dots"></div>
+            <div id="quizCard" class="quiz-card">
+              <p id="quizQuestion" class="quiz-question"></p>
+              <div id="quizOptions" class="quiz-options"></div>
+              <p id="quizFeedback" class="quiz-feedback"></p>
+              <button
+                type="button"
+                id="quizNextBtn"
+                class="quiz-next-btn"
+                style="display: none"
+              >
+                Siguiente pregunta ▶
+              </button>
+            </div>
+            <div id="quizClueReward" class="quiz-reward" style="display: none">
+              <span class="quiz-reward-tag">
+                🎄 ¡Test completado! Pista de tu regalo de Navidad
+              </span>
+              <p id="quizClueText" class="quiz-reward-clue"></p>
+              <p id="quizFinalNote" class="quiz-reward-note"></p>
+            </div>
+          </div>
+          <p id="letterBody" class="letter-body"></p>
+        </div>
+
         <button id="closeLetterBtn" class="letter-close">
           Guardar recuerdo
         </button>
@@ -549,34 +638,122 @@
           text: "Porque contigo cada día de diciembre se siente como celebrar algo bonito, y quiero seguir caminando a tu lado.",
         },
         11: {
-          title: "Tu voz y tus palabras",
-          theme: "theme-forest",
-          poem: "Escucharte siempre pone todo en su lugar.",
-          text: "Me gusta oírte contar tus cosas, tus ideas o incluso tus quejas del día; me encanta ser tu espacio seguro.",
+          title: "¡Feliz primer mes juntos!",
+          photo: "images/corazon.png",
+          audio: "audio/Alvaro Díaz - Reina Pepiada (LetraLyrics)(mp3j.cc).mp3",
+          theme: "theme-crimson",
+          poem: "Un mes caminando de tu mano y formando nuestro propio corazón 💕",
+          anniversaryQuest: {
+            prompt:
+              "Recoge los 3 corazones ❤️ y llega a 🎂 para abrir tu carta musical.",
+            bigQuote:
+              "De todas las rutas del mundo, elegir tomarte de la mano este primer mes ha sido mi mejor destino.",
+          },
+          text: "Feliz primer mes, mi amor. Gracias por cada risa, por la calma que me das y por hacer que este primer mes contigo se sienta tan real y tan especial.",
         },
         12: {
-          title: "Recuerdos que se quedan",
-          theme: "theme-crimson",
-          poem: "Hay momentos que no se planean y se quedan tatuados en la memoria.",
-          text: "Cada recuerdo contigo es como una pequeña luz que guardo para los días en que más te extraño.",
+          title: "Cuando el amor es mutuo",
+          video: "videos/2026-11-17-191229478.mp4",
+          mutedVideo: true,
+          theme: "theme-orchid",
+          poem: "Qué bonito es amar y sentirse correspondido sin tener que fingir nada 💕",
+          text: "Lo más valioso de lo que tenemos es que no va en una sola dirección: se nota en cómo nos buscamos, nos escuchamos y nos cuidamos. Te amo muchísimo, Alexandra, y me hace feliz cada día compartir este cariño contigo.",
         },
         13: {
-          title: "Mi lugar favorito",
-          theme: "theme-gold",
-          poem: "Estar contigo se siente como llegar a casa.",
-          text: "No importa cómo esté el mundo afuera: cuando estoy contigo encuentro paz, abrigo y ganas de quedarme un rato más.",
+          title: "13 razones por las que me encantas",
+          theme: "theme-orchid",
+          poem: "Hoy es día 13, así que aquí tienes 13 motivos por los que cada día me gustas más 💕",
+          reasonsList: [
+            "Tu sonrisa, porque tiene el poder de arreglarme cualquier mal día en segundos.",
+            "La paz que siento cuando estoy contigo, como si nada malo pudiera pasar.",
+            "Tus ojos y esa mirada tan bonita en la que siempre me quedo perdido.",
+            "Cómo me escuchas con atención y te interesas de verdad por cómo me siento.",
+            "Tu forma de ser tan dulce, auténtica y llena de luz.",
+            "Lo bien que la pasamos juntos incluso en los planes más simples.",
+            "Tus abrazos, porque ahí siento que encontré mi lugar favorito.",
+            "El cariño tan sincero que demuestras en los pequeños detalles.",
+            "Tu risa contagiosa que hace que todo alrededor se vuelva más ligero.",
+            "La confianza y complicidad que hemos ido construyendo paso a paso.",
+            "Cómo me inspiras a ser mejor persona y a cuidar lo que tenemos.",
+            "Que contigo amar se siente natural, bonito y completamente mutuo.",
+            "Simplemente porque eres tú, Alexandra, y no te cambiaría por nada del mundo.",
+          ],
+          text: "Y aunque hoy te escribo 13 razones, la verdad es que cada día encuentro motivos nuevos para quererte más. Te amo muchísimo 💖",
         },
         14: {
-          title: "Los pequeños detalles",
-          theme: "theme-forest",
-          poem: "En los detalles pequeños vive el cariño más sincero.",
-          text: "Valoro cada gesto tuyo, cada detalle y cada forma silenciosa en la que demuestras que te importo.",
+          title: "Lo que aprendí contigo este mes",
+          theme: "theme-orchid",
+          poem: "Contigo descubrí que el cariño real se siente en calma, se cuida cada día y se nota en lo simple.",
+          text: "Este mes a tu lado me ha enseñado muchísimas cosas bonitas, Alexandra. He aprendido a escuchar con más calma, a valorar los pequeños instantes que antes pasaban desapercibidos y a darme cuenta de lo bien que se siente amar sin forzar nada, con sinceridad y cercanía. Gracias por tu paciencia, por tu forma de ser y por enseñarme cada día que lo más valioso es caminar juntos con cariño y verdad. Te amo muchísimo 💖",
         },
         15: {
-          title: "Nuestra banda sonora",
-          theme: "theme-crimson",
-          poem: "Basta un acorde o una frase para que piense en ti.",
-          text: "Ya tienes recuerdos, canciones y momentos que son solo nuestros y que nadie más puede repetir.",
+          title: "¿Cuánto me conoces? · Test de Navidad",
+          theme: "theme-orchid",
+          poem: "Responde estas 7 preguntas sobre nuestra relación y desbloquea tu pista navideña 🎁",
+          relationshipQuiz: {
+            questions: [
+              {
+                q: "¿Dónde fue la salida que marcó el inicio de nuestra historia?",
+                options: [
+                  "En el cine",
+                  "En un paseo tranquilo",
+                  "En una cita casual",
+                ],
+                answer: "En el cine",
+              },
+              {
+                q: "¿Qué es lo que más me gusta hacer cuando estamos juntos?",
+                options: [
+                  "Conversar y reírnos",
+                  "Salir a caminar",
+                  "Estar abrazados",
+                ],
+                answer: "Conversar y reírnos",
+              },
+              {
+                q: "¿Cuál es uno de los detalles que más me enamoran de ti?",
+                options: ["Tu mirada", "Tu cariño", "Tu forma de ser"],
+                answer: "Tu mirada",
+              },
+              {
+                q: "¿Qué suelo demostrar cuando me importa mucho un momento contigo?",
+                options: [
+                  "Que quiero quedarme un rato más",
+                  "Que me encanta pasar tiempo contigo",
+                  "Que lo guardo en mi memoria",
+                ],
+                answer: "Que quiero quedarme un rato más",
+              },
+              {
+                q: "¿Qué prefiero cuando tenemos ganas de hacer algo juntos?",
+                options: [
+                  "Un plan sencillo y cercano",
+                  "Algo improvisado",
+                  "Cualquier plan mientras sea contigo",
+                ],
+                answer: "Cualquier plan mientras sea contigo",
+              },
+              {
+                q: "¿Qué es lo que siempre quiero que sientas a mi lado?",
+                options: ["Calma y confianza", "Cariño sincero", "Ambas cosas"],
+                answer: "Ambas cosas",
+              },
+              {
+                q: "¿Qué significa para mí compartir este diciembre contigo?",
+                options: [
+                  "Un regalo muy especial",
+                  "Seguir construyendo nuestra historia",
+                  "Todo lo bonito que estamos viviendo",
+                ],
+                answer: "Seguir construyendo nuestra historia",
+              },
+            ],
+            giftClue:
+              "Pista de Navidad: Es un detalle pensado para acompañarte y recordarte lo mucho que te quiero cada día ✨",
+            finalMessage:
+              "Llegaste hasta el final y me alegra tanto compartir cada paso contigo, Alexandra. Gracias por hacer que este mes y este diciembre se sientan tan especiales. Te amo muchísimo 💖",
+          },
+          text: "",
         },
         16: {
           title: "Refugio en tus brazos",
@@ -644,6 +821,7 @@
         "theme-crimson",
         "theme-gold",
         "theme-midnight",
+        "theme-orchid",
         "theme-ticket",
         "theme-voucher",
       ];
@@ -794,6 +972,15 @@
       const letterBadge = document.getElementById("letterBadge");
       const ticketHeader = document.getElementById("ticketHeader");
       const letterTitle = document.getElementById("letterTitle");
+      const gameStage = document.getElementById("gameStage");
+      const gameHeartsHud = document.getElementById("gameHeartsHud");
+      const gameStepsHud = document.getElementById("gameStepsHud");
+      const gamePrompt = document.getElementById("gamePrompt");
+      const gameGrid = document.getElementById("gameGrid");
+      const gameStatus = document.getElementById("gameStatus");
+      const musicalLetterStage = document.getElementById("musicalLetterStage");
+      const musicalRibbon = document.getElementById("musicalRibbon");
+      const musicalQuote = document.getElementById("musicalQuote");
       const letterPhoto = document.getElementById("letterPhoto");
       const letterVideo = document.getElementById("letterVideo");
       const letterAudio = document.getElementById("letterAudio");
@@ -812,6 +999,25 @@
       const minigameSecretQuestion = document.getElementById(
         "minigameSecretQuestion",
       );
+      const reasonsBox = document.getElementById("reasonsBox");
+      const reasonsCounter = document.getElementById("reasonsCounter");
+      const revealAllReasonsBtn = document.getElementById(
+        "revealAllReasonsBtn",
+      );
+      const reasonsGrid = document.getElementById("reasonsGrid");
+      const reasonCardDisplay = document.getElementById("reasonCardDisplay");
+      const quizBox = document.getElementById("quizBox");
+      const quizCounter = document.getElementById("quizCounter");
+      const quizScore = document.getElementById("quizScore");
+      const quizStepDots = document.getElementById("quizStepDots");
+      const quizCard = document.getElementById("quizCard");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizFeedback = document.getElementById("quizFeedback");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+      const quizClueReward = document.getElementById("quizClueReward");
+      const quizClueText = document.getElementById("quizClueText");
+      const quizFinalNote = document.getElementById("quizFinalNote");
       const letterBody = document.getElementById("letterBody");
 
       const HIDING_ICONS = ["🎁", "🎄", "⭐", "🔔", "❄️", "🎀"];
@@ -878,16 +1084,435 @@
         });
       }
 
+      function setupReasonsList(reasons, dataText) {
+        const revealed = new Set();
+        reasonsBox.style.display = "block";
+        reasonsGrid.innerHTML = "";
+        reasonCardDisplay.innerHTML =
+          '<span class="reason-placeholder">Toca un número del 1 al 13 para descubrir una razón 💕</span>';
+        letterBody.style.display = "none";
+
+        function updateCounter() {
+          reasonsCounter.textContent = `${revealed.size} / ${reasons.length} descubiertas`;
+          if (revealed.size === reasons.length && dataText) {
+            letterBody.style.display = "block";
+          }
+        }
+
+        reasons.forEach((reasonText, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "reason-chip";
+          btn.textContent = index + 1;
+
+          btn.addEventListener("click", () => {
+            revealed.add(index);
+            document
+              .querySelectorAll(".reason-chip")
+              .forEach((el) => el.classList.remove("active"));
+            btn.classList.add("revealed", "active");
+
+            reasonCardDisplay.innerHTML = `
+              <div class="reason-active-num">Razón #${index + 1}</div>
+              <p class="reason-active-text">${reasonText}</p>
+            `;
+            updateCounter();
+          });
+
+          reasonsGrid.appendChild(btn);
+        });
+
+        revealAllReasonsBtn.onclick = () => {
+          reasons.forEach((_, idx) => revealed.add(idx));
+          document
+            .querySelectorAll(".reason-chip")
+            .forEach((el) => el.classList.add("revealed"));
+          reasonCardDisplay.innerHTML = reasons
+            .map(
+              (r, idx) => `
+              <div class="reason-full-item">
+                <strong>#${idx + 1}.</strong> ${r}
+              </div>
+            `,
+            )
+            .join("");
+          updateCounter();
+        };
+
+        updateCounter();
+      }
+
+      function setupRelationshipQuiz(config, dataText) {
+        const questions = config.questions || [];
+        let currentIdx = 0;
+        const passedQuestions = new Set();
+        let currentSolved = false;
+
+        quizBox.style.display = "block";
+        quizCard.style.display = "block";
+        quizClueReward.style.display = "none";
+        letterBody.style.display = "none";
+
+        function renderQuizStep() {
+          const item = questions[currentIdx];
+          currentSolved = passedQuestions.has(currentIdx);
+
+          quizCounter.textContent = `Pregunta ${currentIdx + 1} de ${questions.length}`;
+          quizScore.textContent = `${passedQuestions.size} / ${questions.length} acertadas`;
+
+          quizStepDots.innerHTML = "";
+          questions.forEach((_, idx) => {
+            const dot = document.createElement("span");
+            dot.className = "quiz-step-dot";
+            if (passedQuestions.has(idx)) dot.classList.add("done");
+            if (idx === currentIdx) dot.classList.add("current");
+            quizStepDots.appendChild(dot);
+          });
+
+          quizQuestion.textContent = item.q;
+          quizFeedback.textContent = currentSolved
+            ? "¡Correcto! Ya respondiste esta pregunta."
+            : "Elige una opción";
+          quizNextBtn.style.display = currentSolved ? "inline-block" : "none";
+          quizNextBtn.textContent =
+            currentIdx === questions.length - 1
+              ? "Ver mi pista de Navidad 🎁"
+              : "Siguiente pregunta ▶";
+
+          quizOptions.innerHTML = "";
+          item.options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-option-btn";
+            btn.textContent = opt;
+
+            if (currentSolved && opt === item.answer) {
+              btn.classList.add("correct");
+            }
+
+            btn.addEventListener("click", () => {
+              if (currentSolved) return;
+
+              if (opt === item.answer) {
+                currentSolved = true;
+                passedQuestions.add(currentIdx);
+                btn.classList.add("correct");
+                quizScore.textContent = `${passedQuestions.size} / ${questions.length} acertadas`;
+                quizFeedback.textContent = "¡Muy bien! Sí me conoces 💕";
+                quizNextBtn.style.display = "inline-block";
+              } else {
+                btn.classList.add("wrong");
+                quizFeedback.textContent =
+                  "Casi... ¡intenta con otra opción! ✨";
+              }
+            });
+
+            quizOptions.appendChild(btn);
+          });
+        }
+
+        quizNextBtn.onclick = () => {
+          if (currentIdx < questions.length - 1) {
+            currentIdx += 1;
+            renderQuizStep();
+          } else {
+            quizCard.style.display = "none";
+            quizClueText.textContent = config.giftClue || "";
+            quizFinalNote.textContent = config.finalMessage || "";
+            quizClueReward.style.display = "block";
+            if (dataText) {
+              letterBody.style.display = "block";
+            }
+          }
+        };
+
+        renderQuizStep();
+      }
+
+      // 0 = libre, 1 = muro, 2 = inicio, 3 = meta, 4 = corazón, 5 = chispita
+      const QUEST_SIZE = 5;
+      const QUEST_MAP = [
+        [2, 0, 4, 0, 0],
+        [1, 0, 1, 1, 0],
+        [4, 0, 0, 5, 4],
+        [0, 1, 1, 0, 1],
+        [0, 0, 0, 0, 3],
+      ];
+      const TOTAL_HEARTS = 3;
+
+      let activeQuest = null;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      function startMusicalMusic() {
+        if (!letterAudio || !letterAudio.src) return;
+        letterAudio.style.display = "block";
+        letterAudio.loop = true;
+        const p = letterAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      }
+
+      function revealMusicalLetter() {
+        if (!activeQuest) return;
+        gameStage.style.display = "none";
+        musicalLetterStage.style.display = "block";
+        musicalRibbon.style.display = "inline-block";
+
+        if (activeQuest.bigQuote) {
+          musicalQuote.textContent = `“${activeQuest.bigQuote}”`;
+          musicalQuote.style.display = "block";
+        }
+
+        if (activeQuest.photoSrc) {
+          const fallbackSrc = activeQuest.photoSrc.endsWith(".png")
+            ? activeQuest.photoSrc.replace(/\.png$/i, ".jpg")
+            : activeQuest.photoSrc.replace(/\.jpg$/i, ".png");
+
+          letterPhoto.alt = activeQuest.title || "Carta de aniversario";
+          letterPhoto.style.display = "block";
+          letterPhoto.onerror = () => {
+            if (
+              fallbackSrc &&
+              letterPhoto.src !==
+                new URL(fallbackSrc, window.location.href).href
+            ) {
+              letterPhoto.src = fallbackSrc;
+            } else {
+              letterPhoto.style.display = "none";
+            }
+          };
+          letterPhoto.src = activeQuest.photoSrc;
+        }
+
+        if (activeQuest.poem) {
+          letterPoem.style.display = "block";
+        }
+
+        if (activeQuest.dataText) {
+          letterBody.textContent = activeQuest.dataText;
+          letterBody.style.display = "block";
+        }
+
+        startMusicalMusic();
+      }
+
+      function renderQuestGrid() {
+        if (!activeQuest) return;
+        gameHeartsHud.textContent = `❤️ ${activeQuest.hearts.size} / ${TOTAL_HEARTS}`;
+        gameStepsHud.textContent = `👣 ${activeQuest.steps} pasos`;
+        gameGrid.innerHTML = "";
+
+        for (let r = 0; r < QUEST_SIZE; r++) {
+          for (let c = 0; c < QUEST_SIZE; c++) {
+            const code = QUEST_MAP[r][c];
+            const key = `${r},${c}`;
+            const isPlayer =
+              activeQuest.player.r === r && activeQuest.player.c === c;
+            const isAdj =
+              Math.abs(activeQuest.player.r - r) +
+                Math.abs(activeQuest.player.c - c) ===
+              1;
+            const heartCollected = activeQuest.hearts.has(key);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "game-cell";
+
+            if (code === 1) {
+              btn.classList.add("wall");
+              btn.textContent = "🌸";
+              btn.disabled = true;
+            } else {
+              if (isAdj) btn.classList.add("movable");
+              if (code === 4 && !heartCollected) {
+                btn.classList.add("heart-cell");
+                btn.textContent = "❤️";
+              } else if (code === 5) {
+                btn.classList.add("gust-cell");
+                btn.textContent = "✨";
+              } else if (code === 3) {
+                btn.classList.add("goal-cell");
+                btn.textContent =
+                  activeQuest.hearts.size >= TOTAL_HEARTS ? "🎂" : "🔒🎂";
+              }
+
+              if (isPlayer) {
+                btn.classList.add("player");
+                btn.textContent = "💕";
+              }
+
+              btn.addEventListener("click", () => tryMoveQuestTo(r, c));
+            }
+
+            gameGrid.appendChild(btn);
+          }
+        }
+      }
+
+      function tryMoveQuestTo(nr, nc) {
+        if (!activeQuest || activeQuest.finished) return;
+        if (nr < 0 || nr >= QUEST_SIZE || nc < 0 || nc >= QUEST_SIZE) return;
+        if (QUEST_MAP[nr][nc] === 1) {
+          gameStatus.textContent = "Por ahí hay una flor 🌸, busca otro camino";
+          return;
+        }
+
+        const dist =
+          Math.abs(activeQuest.player.r - nr) +
+          Math.abs(activeQuest.player.c - nc);
+        if (dist !== 1) {
+          gameStatus.textContent =
+            "Toca una casilla pegada, desliza el dedo o usa las flechas 💕";
+          return;
+        }
+
+        activeQuest.player = { r: nr, c: nc };
+        activeQuest.steps += 1;
+
+        const code = QUEST_MAP[nr][nc];
+        const key = `${nr},${nc}`;
+
+        if (code === 4 && !activeQuest.hearts.has(key)) {
+          activeQuest.hearts.add(key);
+          if (activeQuest.hearts.size >= TOTAL_HEARTS) {
+            gameStatus.textContent =
+              "¡Tienes los 3 corazones! Ahora ve hacia 🎂 para abrir tu carta 💖";
+          } else {
+            gameStatus.textContent = `¡Corazón recogido! (${activeQuest.hearts.size}/${TOTAL_HEARTS}) 💕`;
+          }
+        } else if (code === 5) {
+          gameStatus.textContent =
+            "¡Chispita de suerte! Sigue reuniendo corazones ❤️";
+        } else if (code === 3) {
+          if (activeQuest.hearts.size < TOTAL_HEARTS) {
+            const faltan = TOTAL_HEARTS - activeQuest.hearts.size;
+            gameStatus.textContent = `Aún te falta(n) ${faltan} corazón(es) ❤️ para desbloquear 🎂`;
+          } else {
+            activeQuest.finished = true;
+            gameStatus.textContent =
+              "¡Lo lograste! Abriendo tu carta musical...";
+            renderQuestGrid();
+            setTimeout(revealMusicalLetter, 380);
+            return;
+          }
+        } else {
+          gameStatus.textContent =
+            activeQuest.hearts.size >= TOTAL_HEARTS
+              ? "¡Camino libre a 🎂! Llega para ver tu carta"
+              : "Sigue recogiendo los corazones ❤️";
+        }
+
+        renderQuestGrid();
+      }
+
+      function moveQuestByDir(dir) {
+        if (!activeQuest || activeQuest.finished) return;
+        const deltas = {
+          up: [-1, 0],
+          down: [1, 0],
+          left: [0, -1],
+          right: [0, 1],
+        };
+        const d = deltas[dir];
+        if (!d) return;
+        tryMoveQuestTo(
+          activeQuest.player.r + d[0],
+          activeQuest.player.c + d[1],
+        );
+      }
+
+      gameGrid.addEventListener(
+        "touchstart",
+        (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true },
+      );
+
+      gameGrid.addEventListener(
+        "touchend",
+        (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          const absX = Math.abs(dx);
+          const absY = Math.abs(dy);
+          if (Math.max(absX, absY) < 22) return;
+
+          if (absX > absY) {
+            moveQuestByDir(dx > 0 ? "right" : "left");
+          } else {
+            moveQuestByDir(dy > 0 ? "down" : "up");
+          }
+        },
+        { passive: true },
+      );
+
+      document.querySelectorAll(".dpad-btn").forEach((btn) => {
+        btn.addEventListener("click", () => moveQuestByDir(btn.dataset.dir));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!activeQuest || activeQuest.finished) return;
+        if (!letterBackdrop.classList.contains("open")) return;
+        const map = {
+          ArrowUp: "up",
+          ArrowDown: "down",
+          ArrowLeft: "left",
+          ArrowRight: "right",
+        };
+        if (map[e.key]) {
+          e.preventDefault();
+          moveQuestByDir(map[e.key]);
+        }
+      });
+
+      function setupAnniversaryQuest(config, data) {
+        activeQuest = {
+          player: { r: 0, c: 0 },
+          hearts: new Set(),
+          steps: 0,
+          finished: false,
+          title: data.title,
+          bigQuote: config.bigQuote || "",
+          poem: data.poem || "",
+          dataText: data.text || "",
+          photoSrc: data.photo || "",
+        };
+
+        gameStage.style.display = "block";
+        musicalLetterStage.style.display = "none";
+        musicalRibbon.style.display = "none";
+        musicalQuote.style.display = "none";
+        letterPhoto.style.display = "none";
+        letterPoem.style.display = "none";
+        letterBody.style.display = "none";
+        letterAudio.style.display = "none";
+
+        gamePrompt.textContent =
+          "Recoge los 3 corazones ❤️ y llega a 🎂 para abrir tu carta musical.";
+        gameStatus.textContent =
+          "Toca una casilla, desliza el dedo o usa las flechas";
+        renderQuestGrid();
+      }
+
       function closeLetterModal() {
         letterVideo.pause();
+        letterVideo.muted = false;
         letterVideo.removeAttribute("src");
         letterVideo.load();
 
         letterAudio.pause();
+        letterAudio.loop = false;
         letterAudio.removeAttribute("src");
         letterAudio.load();
 
         activeMinigame = null;
+        activeQuest = null;
         letterBackdrop.classList.remove("open");
       }
 
@@ -925,14 +1550,51 @@
           ? `🎀 ${day} de Diciembre`
           : `${day} de Diciembre`;
         letterTitle.textContent = data.title;
-        letterPoem.textContent = `"${data.poem}"`;
+        letterPoem.textContent = data.poem ? `"${data.poem}"` : "";
         letterBody.textContent = data.text || "";
+
+        musicalRibbon.style.display = "none";
+        musicalQuote.style.display = "none";
 
         if (data.minigame) {
           setupMinigame(data.minigame, data.text);
         } else {
           activeMinigame = null;
           minigameBox.style.display = "none";
+        }
+
+        if (data.reasonsList) {
+          setupReasonsList(data.reasonsList, data.text);
+        } else {
+          reasonsBox.style.display = "none";
+        }
+
+        if (data.relationshipQuiz) {
+          setupRelationshipQuiz(data.relationshipQuiz, data.text);
+        } else {
+          quizBox.style.display = "none";
+        }
+
+        if (data.anniversaryQuest) {
+          if (data.audio) {
+            letterAudio.src = data.audio;
+            letterAudio.onerror = () => {
+              letterAudio.style.display = "none";
+            };
+          } else {
+            letterAudio.pause();
+            letterAudio.removeAttribute("src");
+          }
+          setupAnniversaryQuest(data.anniversaryQuest, data);
+          letterBackdrop.classList.add("open");
+          return;
+        }
+
+        activeQuest = null;
+        gameStage.style.display = "none";
+        musicalLetterStage.style.display = "block";
+        letterPoem.style.display = data.poem ? "block" : "none";
+        if (!data.minigame && !data.reasonsList && !data.relationshipQuiz) {
           letterBody.style.display = data.text ? "block" : "none";
         }
 
@@ -949,18 +1611,21 @@
 
         if (data.video) {
           letterVideo.src = data.video;
+          letterVideo.muted = Boolean(data.mutedVideo);
           letterVideo.style.display = "block";
           letterVideo.onerror = () => {
             letterVideo.style.display = "none";
           };
         } else {
           letterVideo.pause();
+          letterVideo.muted = false;
           letterVideo.removeAttribute("src");
           letterVideo.style.display = "none";
         }
 
         if (data.audio) {
           letterAudio.src = data.audio;
+          letterAudio.loop = false;
           letterAudio.style.display = "block";
           letterAudio.onerror = () => {
             letterAudio.style.display = "none";
