@@ -171,14 +171,6 @@
       <p class="tap-hint">Toca el sello para abrirlo 👆</p>
     </section>
 
-    <section id="surpriseOverlay" class="surprise-overlay">
-      <h2 class="surprise-title">¡Sorpresa!</h2>
-      <p class="surprise-text" id="surpriseText">
-        Emanuel te ha preparado <strong>24 cartas</strong>, una para cada día de
-        diciembre
-      </p>
-    </section>
-
     <main id="calendarPage" class="calendar-page">
       <header class="cal-header">
         <div class="melody-header-row">
@@ -505,6 +497,41 @@
               class="custom-pass-summary"
               style="display: none"
             ></div>
+          </div>
+          <div id="gratitudeBox" class="gratitude-box" style="display: none">
+            <p id="gratitudeIntro" class="gratitude-intro"></p>
+            <div id="gratitudeChips" class="gratitude-chips"></div>
+            <div id="gratitudePanel" class="gratitude-panel"></div>
+          </div>
+          <div id="luminaryBox" class="luminary-box" style="display: none">
+            <p id="luminaryLead" class="luminary-lead"></p>
+            <button type="button" id="luminaryBtn" class="luminary-btn">
+              Encender destello de diciembre ✨
+            </button>
+            <div id="luminaryGlow" class="luminary-glow" style="display: none">
+              <p id="luminaryMessage" class="luminary-message"></p>
+            </div>
+          </div>
+          <div id="vowBox" class="vow-box" style="display: none">
+            <span id="vowTag" class="vow-tag">PROMESA DE NOCHE DE PAZ</span>
+            <p id="vowQuote" class="vow-quote"></p>
+            <p id="vowPromise" class="vow-promise"></p>
+          </div>
+          <div id="eveFinaleBox" class="eve-finale-box" style="display: none">
+            <p id="eveFinaleLead" class="eve-finale-lead"></p>
+            <button type="button" id="eveFinaleBtn" class="eve-finale-btn">
+              Encender nuestra estrella de Nochebuena 🌟
+            </button>
+            <div
+              id="eveFinaleWish"
+              class="eve-finale-wish"
+              style="display: none"
+            >
+              <span id="eveFinaleBadge" class="eve-finale-badge">
+                🎄 NOCHEBUENA 🎄
+              </span>
+              <p id="eveFinaleText" class="eve-finale-text"></p>
+            </div>
           </div>
           <p id="letterBody" class="letter-body"></p>
         </div>
@@ -928,29 +955,69 @@
           text: "Este pase es mío contigo, Alexandra. Cuando digas, lo hacemos realidad. 💕",
         },
         21: {
-          title: "Gracias por existir",
+          title: "Gracias por existir · Gratitud de diciembre",
           theme: "theme-gold",
           poem: "No doy por sentado ni un solo día compartido contigo.",
-          text: "Gracias por llegar a mi vida, por quedarte y por hacer que este diciembre se sienta tan especial.",
+          gratitudeSelector: {
+            intro:
+              "Toca cada motivo para leer lo que agradezco de este mes contigo:",
+            items: [
+              {
+                label: "Tu presencia",
+                title: "Agradezco tu forma de estar",
+                body: "Gracias por llegar a mi vida, por quedarte y por hacer que cada encuentro se sienta tan sincero y especial.",
+              },
+              {
+                label: "La calma",
+                title: "Agradezco la paz que me das",
+                body: "Contigo siento que puedo ser yo mismo sin apuros, encontrando tranquilidad incluso en medio de los días agitados.",
+              },
+              {
+                label: "Los detalles",
+                title: "Agradezco cada gesto compartido",
+                body: "Desde una mirada o una risa hasta una palabra amable: todo lo bonito que construimos suma en mi corazón.",
+              },
+            ],
+          },
+          text: "Gracias por hacer que este diciembre se sienta tan luminoso, Alexandra. 💖",
         },
         22: {
           title: "Luces de diciembre",
-          photo: "images/diciembre-luces.jpg",
+          photo: "images/mirada2.jpg",
           theme: "theme-midnight",
           poem: "Diciembre tiene luces bonitas, pero tú iluminas distinto.",
+          luminaryCard: {
+            lead: "Las luces adornan las calles, pero tu presencia le da sentido a este cierre de año.",
+            buttonLabel: "Encender destello de diciembre ✨",
+            message:
+              "Si pudiera pedir un brillo para este fin de año, sería verte sonreír así de tranquila y feliz. Cerrar este tiempo queriéndote tanto es uno de mis mayores regalos.",
+          },
           text: "Cerrar este año sintiendo tanto cariño por ti es uno de los regalos más lindos que me ha dado la vida.",
         },
         23: {
           title: "Noche de paz y promesa",
           theme: "theme-forest",
           poem: "Hoy te regalo mi cariño sincero, mi respeto y mi presencia.",
+          vowMoment: {
+            tag: "PROMESA DE NOCHE DE PAZ",
+            quote:
+              "Caminar a tu lado con calma, verdad y cariño es algo que elijo con el corazón.",
+            promise:
+              "Prometo seguir cuidando lo que sentimos, escucharte con paciencia y estar presente con honestidad en cada paso que demos juntos.",
+          },
           text: "Aquí sigo, eligiendo caminar a tu lado con calma, verdad y ganas de seguir construyendo algo bonito.",
         },
         24: {
           title: "24 de Diciembre — Nochebuena",
-          photo: "images/nochebuena.jpg",
+          photo: "images/corazon.png",
           theme: "theme-midnight",
           poem: "De aquella primera foto hasta hoy, cada día sumó un pedazo de nuestra historia.",
+          eveFinale: {
+            lead: "Llegamos al último día de este adviento. Toca el botón para encender nuestra estrella final de Nochebuena:",
+            buttonLabel: "Encender nuestra estrella de Nochebuena 🌟",
+            badge: "🎄 NUESTRA ESTRELLA DE NOCHEBUENA 🎄",
+            wish: "Deseo que esta Nochebuena abrace tu hogar con paz, salud y alegría, y que nuestra historia siga creciendo con el mismo cariño que hoy. ¡Feliz Navidad, mi amor, Alexandra! ✨💖",
+          },
           text: "Que esta Nochebuena te llene de paz, abrazos y alegría. Gracias por estos 24 días y por todo lo que viene. ¡Feliz Navidad, mi amor!",
         },
       };
@@ -971,8 +1038,6 @@
         `De parte de ${CONFIG.de}`;
       document.getElementById("envelopeHandwriting").textContent =
         `Para ${CONFIG.para}`;
-      document.getElementById("surpriseText").innerHTML =
-        `${CONFIG.de} te ha preparado <strong>24 cartas</strong>, una para cada día de diciembre`;
       document.getElementById("calTo").textContent = CONFIG.para;
       document.getElementById("calSubtitle").textContent = CONFIG.subtitulo;
       document.getElementById("calFrom").textContent =
@@ -985,7 +1050,6 @@
       const introScreen = document.getElementById("introScreen");
       const envelope = document.getElementById("envelope");
       const waxSeal = document.getElementById("waxSeal");
-      const surpriseOverlay = document.getElementById("surpriseOverlay");
       const calendarPage = document.getElementById("calendarPage");
       const adventBoard = document.getElementById("adventBoard");
       const dotsBar = document.getElementById("dotsBar");
@@ -998,14 +1062,9 @@
       waxSeal.addEventListener("click", () => {
         envelope.classList.add("opening");
         setTimeout(() => {
-          surpriseOverlay.classList.add("visible");
-        }, 650);
-
-        setTimeout(() => {
           introScreen.classList.add("hidden");
-          surpriseOverlay.classList.remove("visible");
           calendarPage.classList.add("visible");
-        }, 2800);
+        }, 950);
       });
 
       document
@@ -1185,6 +1244,25 @@
       const customPassPrompt = document.getElementById("customPassPrompt");
       const customPassOptions = document.getElementById("customPassOptions");
       const customPassSummary = document.getElementById("customPassSummary");
+      const gratitudeBox = document.getElementById("gratitudeBox");
+      const gratitudeIntro = document.getElementById("gratitudeIntro");
+      const gratitudeChips = document.getElementById("gratitudeChips");
+      const gratitudePanel = document.getElementById("gratitudePanel");
+      const luminaryBox = document.getElementById("luminaryBox");
+      const luminaryLead = document.getElementById("luminaryLead");
+      const luminaryBtn = document.getElementById("luminaryBtn");
+      const luminaryGlow = document.getElementById("luminaryGlow");
+      const luminaryMessage = document.getElementById("luminaryMessage");
+      const vowBox = document.getElementById("vowBox");
+      const vowTag = document.getElementById("vowTag");
+      const vowQuote = document.getElementById("vowQuote");
+      const vowPromise = document.getElementById("vowPromise");
+      const eveFinaleBox = document.getElementById("eveFinaleBox");
+      const eveFinaleLead = document.getElementById("eveFinaleLead");
+      const eveFinaleBtn = document.getElementById("eveFinaleBtn");
+      const eveFinaleWish = document.getElementById("eveFinaleWish");
+      const eveFinaleBadge = document.getElementById("eveFinaleBadge");
+      const eveFinaleText = document.getElementById("eveFinaleText");
       const letterBody = document.getElementById("letterBody");
 
       const HIDING_ICONS = ["🎁", "🎄", "⭐", "🔔", "❄️", "🎀"];
@@ -1540,6 +1618,82 @@
 
           customPassOptions.appendChild(btn);
         });
+      }
+
+      function setupGratitudeSelector(config, dataText) {
+        const items = config.items || [];
+        gratitudeBox.style.display = "block";
+        gratitudeIntro.textContent = config.intro || "";
+        gratitudeChips.innerHTML = "";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        function selectGratitude(idx) {
+          const item = items[idx];
+          if (!item) return;
+          gratitudeChips
+            .querySelectorAll(".gratitude-chip")
+            .forEach((btn, i) => {
+              btn.classList.toggle("active", i === idx);
+            });
+          gratitudePanel.innerHTML = `
+            <div class="gratitude-heading">${item.title}</div>
+            <p class="gratitude-text">${item.body}</p>
+          `;
+        }
+
+        items.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gratitude-chip";
+          btn.textContent = item.label;
+          btn.addEventListener("click", () => selectGratitude(idx));
+          gratitudeChips.appendChild(btn);
+        });
+
+        if (items.length) selectGratitude(0);
+      }
+
+      function setupLuminaryCard(config, dataText) {
+        luminaryBox.style.display = "block";
+        luminaryLead.textContent = config.lead || "";
+        luminaryBtn.textContent =
+          config.buttonLabel || "Encender destello de diciembre ✨";
+        luminaryBtn.disabled = false;
+        luminaryGlow.style.display = "none";
+        luminaryMessage.textContent = config.message || "";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        luminaryBtn.onclick = () => {
+          luminaryGlow.style.display = "block";
+          luminaryBtn.textContent = "Destello encendido ✨";
+          luminaryBtn.disabled = true;
+        };
+      }
+
+      function setupVowMoment(config, dataText) {
+        vowBox.style.display = "block";
+        vowTag.textContent = config.tag || "PROMESA DE NOCHE DE PAZ";
+        vowQuote.textContent = config.quote ? `“${config.quote}”` : "";
+        vowPromise.textContent = config.promise || "";
+        letterBody.style.display = dataText ? "block" : "none";
+      }
+
+      function setupEveFinale(config, dataText) {
+        eveFinaleBox.style.display = "block";
+        eveFinaleLead.textContent = config.lead || "";
+        eveFinaleBtn.textContent =
+          config.buttonLabel || "Encender nuestra estrella de Nochebuena 🌟";
+        eveFinaleBtn.disabled = false;
+        eveFinaleWish.style.display = "none";
+        eveFinaleBadge.textContent = config.badge || "🎄 NOCHEBUENA 🎄";
+        eveFinaleText.textContent = config.wish || "";
+        letterBody.style.display = dataText ? "block" : "none";
+
+        eveFinaleBtn.onclick = () => {
+          eveFinaleWish.style.display = "block";
+          eveFinaleBtn.textContent = "Estrella de Nochebuena encendida 🌟";
+          eveFinaleBtn.disabled = true;
+        };
       }
 
       // 0 = libre, 1 = muro, 2 = inicio, 3 = meta, 4 = corazón, 5 = chispita
@@ -1918,6 +2072,30 @@
           customPassBox.style.display = "none";
         }
 
+        if (data.gratitudeSelector) {
+          setupGratitudeSelector(data.gratitudeSelector, data.text);
+        } else {
+          gratitudeBox.style.display = "none";
+        }
+
+        if (data.luminaryCard) {
+          setupLuminaryCard(data.luminaryCard, data.text);
+        } else {
+          luminaryBox.style.display = "none";
+        }
+
+        if (data.vowMoment) {
+          setupVowMoment(data.vowMoment, data.text);
+        } else {
+          vowBox.style.display = "none";
+        }
+
+        if (data.eveFinale) {
+          setupEveFinale(data.eveFinale, data.text);
+        } else {
+          eveFinaleBox.style.display = "none";
+        }
+
         if (data.anniversaryQuest) {
           if (data.audio) {
             letterAudio.src = data.audio;
@@ -1941,7 +2119,11 @@
           data.timeCapsule ||
           data.constellation ||
           data.pocketKeepsake ||
-          data.customPass,
+          data.customPass ||
+          data.gratitudeSelector ||
+          data.luminaryCard ||
+          data.vowMoment ||
+          data.eveFinale,
         );
 
         activeQuest = null;

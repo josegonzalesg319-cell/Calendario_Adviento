@@ -1403,7 +1403,11 @@ body {
 .capsule-box,
 .constellation-box,
 .keepsake-box,
-.custom-pass-box {
+.custom-pass-box,
+.gratitude-box,
+.luminary-box,
+.vow-box,
+.eve-finale-box {
   background: rgba(255, 248, 251, 0.94);
   border: 1.5px solid rgba(214, 93, 130, 0.45);
   border-radius: 18px;
@@ -1414,7 +1418,10 @@ body {
   box-shadow: 0 10px 24px rgba(58, 20, 38, 0.12);
 }
 
-.layered-lead {
+.layered-lead,
+.gratitude-intro,
+.luminary-lead,
+.eve-finale-lead {
   font-size: 0.92rem;
   line-height: 1.52;
   margin-bottom: 0.88rem;
@@ -1422,7 +1429,9 @@ body {
 }
 
 .layered-btn,
-.keepsake-btn {
+.keepsake-btn,
+.luminary-btn,
+.eve-finale-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1446,18 +1455,24 @@ body {
 }
 
 .layered-btn:hover,
-.keepsake-btn:hover:not(:disabled) {
+.keepsake-btn:hover:not(:disabled),
+.luminary-btn:hover:not(:disabled),
+.eve-finale-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.04);
   box-shadow: 0 9px 20px rgba(168, 32, 52, 0.38);
 }
 
 .layered-btn:active,
-.keepsake-btn:active:not(:disabled) {
+.keepsake-btn:active:not(:disabled),
+.luminary-btn:active:not(:disabled),
+.eve-finale-btn:active:not(:disabled) {
   transform: translateY(0) scale(0.98);
 }
 
-.keepsake-btn:disabled {
+.keepsake-btn:disabled,
+.luminary-btn:disabled,
+.eve-finale-btn:disabled {
   background: linear-gradient(155deg, #52916c 0%, #386b4d 100%);
   border-color: rgba(226, 250, 236, 0.65);
   color: #ffffff;
@@ -1481,7 +1496,8 @@ body {
   color: #3b1828;
 }
 
-.capsule-tabs {
+.capsule-tabs,
+.gratitude-chips {
   display: flex;
   gap: 0.45rem;
   justify-content: center;
@@ -1489,7 +1505,8 @@ body {
   margin-bottom: 0.85rem;
 }
 
-.capsule-tab {
+.capsule-tab,
+.gratitude-chip {
   border-radius: 999px;
   border: 1.5px solid #d48c32;
   background: linear-gradient(160deg, #fffaf0 0%, #f9e6c4 100%);
@@ -1506,19 +1523,22 @@ body {
     box-shadow 0.18s ease;
 }
 
-.capsule-tab:hover {
+.capsule-tab:hover,
+.gratitude-chip:hover {
   transform: translateY(-1px);
   background: linear-gradient(160deg, #fffdf7 0%, #f5daab 100%);
 }
 
-.capsule-tab.active {
+.capsule-tab.active,
+.gratitude-chip.active {
   background: linear-gradient(155deg, #e5a342 0%, #b87418 100%);
   color: #ffffff;
   border-color: #8c550b;
   box-shadow: 0 5px 12px rgba(184, 116, 24, 0.28);
 }
 
-.capsule-panel {
+.capsule-panel,
+.gratitude-panel {
   background: linear-gradient(165deg, #fffdf8 0%, #fdf2de 100%);
   border: 1px solid #e7c288;
   border-radius: 14px;
@@ -1528,7 +1548,8 @@ body {
   animation: cardUnfold 0.25s ease;
 }
 
-.capsule-heading {
+.capsule-heading,
+.gratitude-heading {
   font-family: "Lora", serif;
   font-size: 0.98rem;
   font-weight: 700;
@@ -1536,10 +1557,98 @@ body {
   margin-bottom: 0.35rem;
 }
 
-.capsule-text {
+.capsule-text,
+.gratitude-text {
   font-size: 0.9rem;
   line-height: 1.56;
   color: #4a2c3a;
+}
+
+.luminary-glow {
+  margin-top: 0.85rem;
+  background: linear-gradient(160deg, #fff9e6 0%, #ffe8c2 100%);
+  border: 1.5px solid #e09f3e;
+  border-radius: 14px;
+  padding: 0.9rem;
+  box-shadow: 0 6px 18px rgba(224, 159, 62, 0.22);
+  animation: cardUnfold 0.3s ease;
+}
+
+.luminary-message {
+  font-family: "Lora", serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.58;
+  color: #462312;
+}
+
+.vow-box {
+  background: linear-gradient(165deg, #f3fbf6 0%, #e1f3e8 100%);
+  border-color: rgba(79, 138, 99, 0.5);
+}
+
+.vow-tag {
+  display: inline-block;
+  background: #3d7352;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.24rem 0.78rem;
+  margin-bottom: 0.65rem;
+}
+
+.vow-quote {
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #244733;
+  line-height: 1.45;
+  margin-bottom: 0.6rem;
+}
+
+.vow-promise {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #2d4f3b;
+}
+
+.eve-finale-box {
+  background: linear-gradient(165deg, #fff8fb 0%, #ffe4ef 100%);
+  border-color: rgba(214, 56, 72, 0.5);
+}
+
+.eve-finale-wish {
+  margin-top: 0.9rem;
+  background: linear-gradient(160deg, #fffdf7 0%, #ffe8f1 100%);
+  border: 1.5px solid #d65d82;
+  border-radius: 15px;
+  padding: 0.95rem 0.9rem;
+  box-shadow: 0 8px 20px rgba(168, 32, 52, 0.16);
+  animation: cardUnfold 0.35s ease;
+}
+
+.eve-finale-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #c5293b 0%, #e04f67 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 0.25rem 0.82rem;
+  margin-bottom: 0.6rem;
+}
+
+.eve-finale-text {
+  font-family: "Lora", serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #3b1828;
 }
 
 .constellation-top {
@@ -1975,7 +2084,7 @@ body {
   .game-cell {
     font-size: 1.25rem;
     border-radius: 12px;
-  }
+  }ñ
 
   .game-dpad {
     grid-template-columns: repeat(3, 52px);
